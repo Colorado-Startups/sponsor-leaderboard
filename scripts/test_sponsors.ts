@@ -198,3 +198,139 @@ test("directory edition must stay alphabetical and unranked", () => {
   (badEdition.entries as Array<Record<string, unknown>>).reverse();
   assert.throws(() => validateEdition(badEdition, byId), /alphabetically/);
 });
+
+type ConfigScalar = string | number | boolean;
+type ConfigValue = ConfigScalar | ConfigValue[] | { [key: string]: ConfigValue };
+
+function parseConfigScalar(raw: string): ConfigScalar {
+  if (raw.startsWith('"')) {
+    const parsed: unknown = JSON.parse(raw);
+    assert.equal(typeof parsed, "string");
+    return parsed as string;
+  }
+  if (raw === "true") return true;
+  if (raw === "false") return false;
+  if (/^[0-9]+(?:\.[0-9]+)?$/.test(raw)) return Number(raw);
+  return raw;
+}
+
+function parseConfigYaml(filePath: string): Record<string, ConfigValue> {
+  const lines = readFileSync(filePath, "utf8")
+    .split(/\r?\n/)
+    .filter((line) => line.trim().length > 0 && !line.trimStart().startsWith("#"))
+    .map((line) => [line.length - line.trimStart().length, line.trim()] as const);
+
+  function parseBlock(start: number, indent: number): [ConfigValue, number] {
+    let idx = start;
+    const isSeq = lines[idx]?.[1].startsWith("- ") ?? false;
+    const listOut: ConfigValue[] = [];
+    const mapOut: Record<string, ConfigValue> = {};
+
+    while (idx < lines.length && lines[idx]![0] === indent) {
+      const text = lines[idx]![1];
+      if (isSeq) {
+        assert.ok(text.startsWith("- "), `expected sequence item at line ${idx + 1}`);
+        const rest = text.slice(2);
+        const sep = rest.indexOf(":");
+        assert.ok(sep > 0, `expected mapping in sequence at line ${idx + 1}`);
+        const key = rest.slice(0, sep).trim();
+        const val = rest.slice(sep + 1).trim();
+        const row: Record<string, ConfigValue> = { [key]: parseConfigScalar(val) };
+        idx += 1;
+        if (idx < lines.length && lines[idx]![0] > indent) {
+          const [nested, nextIdx] = parseBlock(idx, lines[idx]![0]);
+          assert.ok(nested !== null && typeof nested === "object" && !Array.isArray(nested));
+          Object.assign(row, nested);
+          idx = nextIdx;
+        }
+        listOut.push(row);
+      } else {
+        const sep = text.indexOf(":");
+        assert.ok(sep > 0, `expected key:value at line ${idx + 1}`);
+        const key = text.slice(0, sep).trim();
+        const val = text.slice(sep + 1).trim();
+        idx += 1;
+        if (val.length > 0) {
+          mapOut[key] = parseConfigScalar(val);
+        } else {
+          const [nested, nextIdx] = parseBlock(idx, lines[idx]![0]);
+          mapOut[key] = nested;
+          idx = nextIdx;
+        }
+      }
+    }
+    return [isSeq ? listOut : mapOut, idx];
+  }
+
+  const [parsed, end] = parseBlock(0, 0);
+  assert.equal(end, lines.length);
+  assert.ok(parsed !== null && typeof parsed === "object" && !Array.isArray(parsed));
+  return parsed as Record<string, ConfigValue>;
+}
+
+test("product.lock, bump.yml, and leaderboard.config.yaml match rubric and upstream pin", () => {
+  const lock = JSON.parse(readFileSync(join(ROOT, "product.lock"), "utf8")) as {
+    upstream: string;
+    ref: string;
+    commit: string;
+    updatedAt: string;
+  };
+  assert.equal(lock.upstream, "Colorado-Startups/leaderbeard");
+  assert.equal(lock.ref, "main");
+  assert.match(lock.commit, /^[0-9a-f]{40}$/);
+  assert.ok(!Number.isNaN(Date.parse(lock.updatedAt)), "updatedAt must parse as ISO date");
+  assert.ok(lock.updatedAt.endsWith("Z"), "updatedAt must be UTC ISO-8601");
+
+  const bump = readFileSync(join(ROOT, ".github/workflows/bump.yml"), "utf8");
+  assert.ok(bump.includes("Colorado-Startups/leaderbeard"));
+  assert.ok(bump.includes("contents: read"));
+  assert.ok(bump.includes("timeout-minutes: 10"));
+
+  const config = parseConfigYaml(join(ROOT, "leaderboard.config.yaml"));
+  const tracks = validateTracks(tracksDoc);
+  assert.equal(config.schemaVersion, 1);
+  assert.equal(config.slug, "sponsors");
+  assert.equal(config.topic, "sponsors");
+  assert.equal(config.communityName, "Colorado Sponsor Leaderboard");
+  assert.equal(config.siteUrl, "https://coloradostartups.org/sponsors/");
+  assert.equal(config.keeperName, tracks.keeper.name);
+  assert.equal(config.coreRegisterOnly, tracks.core_register_ui);
+
+  const proof = config.proof as Record<string, ConfigValue>;
+  assert.equal(proof.unit, "usd");
+  assert.equal(tracks.tracks[0].currency, "USD");
+  assert.ok(String(proof.metricName).includes("3-Year Verified Community Sponsor Dollars"));
+  assert.ok(String(proof.metricName).includes("$"));
+  assert.equal(proof.rollingYears, tracks.tracks[0].window_years);
+  assert.equal(proof.intakeMonth, tracks.tracks[0].collection_month);
+  assert.equal(proof.revealMonth, "April");
+  assert.ok(tracks.tracks[0].announcement.includes("April"));
+  assert.equal(proof.rawPurgeDays, tracks.tracks[0].raw_contracts_purge_days_after_publish);
+
+  const karma = config.karma as Record<string, ConfigValue>;
+  assert.equal(karma.priorMean, tracks.tracks[1].bayesian.prior_mean);
+  assert.equal(karma.bayesianM, tracks.tracks[1].bayesian.m);
+  assert.equal(karma.halfLifeMonths, tracks.tracks[1].recency_decay_half_life_months);
+  assert.equal(karma.minPublicRatings, tracks.tracks[1].min_public_ratings);
+  assert.equal(karma.visibilityMode, tracks.tracks[1].visibility_mode);
+
+  const configCriteria = karma.criteria as Array<{ id: string; label: string; weight: number }>;
+  assert.equal(configCriteria.length, 7);
+  assert.deepEqual(
+    configCriteria.map((c) => ({
+      id: c.id,
+      title: c.label,
+      bps: Math.round(c.weight * 100),
+    })),
+    tracks.tracks[1].criteria.map((c) => ({
+      id: c.id,
+      title: c.title ?? "",
+      bps: Math.round(c.weight * 100),
+    })),
+  );
+  const weightSumBps = configCriteria.reduce((acc, c) => acc + Math.round(c.weight * 100), 0);
+  assert.equal(weightSumBps, 100);
+  for (const c of configCriteria) {
+    assert.equal(Math.round(c.weight * 100), CRITERIA[c.id]);
+  }
+});

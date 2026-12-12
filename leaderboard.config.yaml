@@ -1,0 +1,44 @@
+schemaVersion: 1
+slug: sponsors
+communityName: Colorado Sponsor Leaderboard
+topic: sponsors
+siteUrl: https://coloradostartups.org/sponsors/
+keeperName: Sponsorus
+coreRegisterOnly: true
+
+proof:
+  metricName: "3-Year Verified Community Sponsor Dollars ($)"
+  unit: usd
+  rollingYears: 3
+  intakeMonth: March
+  revealMonth: April
+  rawPurgeDays: 90
+
+karma:
+  priorMean: 3.0
+  bayesianM: 10
+  halfLifeMonths: 24
+  minPublicRatings: 5
+  visibilityMode: top-public
+  criteria:
+    - id: founder_value
+      label: "Direct Founder Value & Perks"
+      weight: 0.20
+    - id: program_backing
+      label: "Year-Round Event & Program Backing"
+      weight: 0.20
+    - id: low_pitch_respect
+      label: "Zero-Spam & Low-Pitch Respect"
+      weight: 0.15
+    - id: grassroots_commitment
+      label: "Colorado Grassroots Commitment"
+      weight: 0.15
+    - id: mentor_access
+      label: "Access to Mentors & Resources"
+      weight: 0.10
+    - id: regional_reach
+      label: "Inclusivity Across Colorado Regions"
+      weight: 0.10
+    - id: reliability
+      label: "Follow-Through & Reliability"
+      weight: 0.10
