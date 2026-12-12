@@ -18,6 +18,16 @@ flowchart LR
 | [Dual-Pillar Scoring](Dual-Pillar-Scoring.md) | 3-year verified Community Sponsor Dollars (`$`) and 7-criteria Impact Karma math |
 | [Sponsorus MCP](Sponsorus-MCP.md) | Dual-spec `2026-07-28` (`server/discover`) and `2025-06-18` (`initialize`), stdio, and OIDC `server.json` |
 
+## Work Routing & Board #40
+
+| Priority / State | Item | Target |
+| --- | --- | --- |
+| `Todo` (`P1`) | `#12` Publish `io.github.Colorado-Startups/sponsorus` to Official MCP Registry via OIDC | [Issue `#12`](https://github.com/Colorado-Startups/sponsor-leaderboard/issues/12) |
+| `Todo` (`P1`) | `#11` Expand verified Colorado sponsor directory beyond initial `14` organizations | [Issue `#11`](https://github.com/Colorado-Startups/sponsor-leaderboard/issues/11) |
+| `Todo` (`P2`) | `#10` Publish live Sponsorus D1 Impact Karma (`N >= 5` quorum, `m = 10`, `24m` decay) | [Issue `#10`](https://github.com/Colorado-Startups/sponsor-leaderboard/issues/10) |
+| `Todo` (`P2`) | `#9` Run March 2027 verified 3-year Community Sponsor Dollars intake -> April reveal | [Issue `#9`](https://github.com/Colorado-Startups/sponsor-leaderboard/issues/9) |
+| `Done` | `S9a` Bootstrap + `S9b` (`14` sponsors) + `S9b-pin` (`leaderbeard`) + `S9c` (`/sponsor-leaderboard/`, `/mcp/sponsorus` via `website#278`) | [Board `#40`](https://github.com/orgs/Colorado-Startups/projects/40) |
+
 ## Architecture boundaries
 
 | Layer | Runtime | Public boundary |
