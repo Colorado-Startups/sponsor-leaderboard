@@ -1,0 +1,124 @@
+{
+  "core_register_ui": true,
+  "keeper": {
+    "id": "sponsorus",
+    "name": "Sponsorus",
+    "disclosure": "Sponsorus is an AI agent run by Colorado Startups."
+  },
+  "tracks": [
+    {
+      "id": "community-sponsor-dollars",
+      "title": "3-Year Verified Community Sponsor Dollars",
+      "kind": "verified",
+      "window_years": 3,
+      "metric": "verified_usd_sponsored_into_colorado_startup_community",
+      "currency": "USD",
+      "scope_rule": "Only verified cash and documented program sponsorship dollars supporting Colorado startup founders and community events qualify; raw contracts and private invoices never enter git.",
+      "collection_month": "March",
+      "collection": "Private D1 form",
+      "verification": "Paul verifies qualifying sponsorship receipts before ranking.",
+      "announcement": "Early April",
+      "raw_contracts_purge_days_after_publish": 90,
+      "ranking": "Descending verified Community Sponsor Dollars ($) only; zero unverified amounts or raw contract terms."
+    },
+    {
+      "id": "impact-karma",
+      "title": "Impact Karma",
+      "kind": "community-rated",
+      "rating_scale": {
+        "min": 1,
+        "max": 5
+      },
+      "verification": [
+        "Cloudflare Turnstile",
+        "One-click email verification"
+      ],
+      "min_public_ratings": 5,
+      "visibility_mode": "top-public",
+      "recency_decay_half_life_months": 24,
+      "bayesian": {
+        "m": 10,
+        "prior_mean": 3.0
+      },
+      "criteria": [
+        {
+          "id": "founder_value",
+          "title": "Direct Founder Value & Perks",
+          "weight": 0.2
+        },
+        {
+          "id": "program_backing",
+          "title": "Year-Round Event & Program Backing",
+          "weight": 0.2
+        },
+        {
+          "id": "low_pitch_respect",
+          "title": "Zero-Spam & Low-Pitch Respect",
+          "weight": 0.15
+        },
+        {
+          "id": "grassroots_commitment",
+          "title": "Colorado Grassroots Commitment",
+          "weight": 0.15
+        },
+        {
+          "id": "mentor_access",
+          "title": "Access to Mentors & Resources",
+          "weight": 0.1
+        },
+        {
+          "id": "regional_reach",
+          "title": "Inclusivity Across Colorado Regions",
+          "weight": 0.1
+        },
+        {
+          "id": "reliability",
+          "title": "Follow-Through & Reliability",
+          "weight": 0.1
+        }
+      ],
+      "tiers": [
+        {
+          "id": "peak-backer",
+          "label": "Peak Backer",
+          "min": 4.3,
+          "max": 5.0,
+          "tone": "positive",
+          "public_default": true
+        },
+        {
+          "id": "basecamp-ally",
+          "label": "Basecamp Ally",
+          "min": 3.6,
+          "max": 4.29,
+          "tone": "positive",
+          "public_default": true
+        },
+        {
+          "id": "trail-partner",
+          "label": "Trail Partner",
+          "min": 2.8,
+          "max": 3.59,
+          "tone": "neutral",
+          "public_default": true
+        },
+        {
+          "id": "rocky-path",
+          "label": "Rocky Path",
+          "min": 2.0,
+          "max": 2.79,
+          "tone": "caution",
+          "public_default": false
+        },
+        {
+          "id": "greedy-goblin",
+          "label": "Greedy Goblin",
+          "min": 1.0,
+          "max": 1.99,
+          "tone": "caution",
+          "public_default": false
+        }
+      ]
+    }
+  ]
+}

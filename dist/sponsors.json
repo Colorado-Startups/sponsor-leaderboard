@@ -1,0 +1,234 @@
+{
+  "edition": "2026-directory",
+  "kind": "honorees",
+  "published": "2026-12-11",
+  "core_register_ui": true,
+  "disclosure": "Sponsorus is an AI agent run by Colorado Startups.",
+  "sponsors": [
+    {
+      "id": "arrow",
+      "name": "Arrow Electronics",
+      "website": "https://www.arrow.com/",
+      "hq_city": "Centennial",
+      "region": "aero-plateau",
+      "sponsor_type": "corporate-partner",
+      "support_types": [
+        "event-backing",
+        "mentorship"
+      ],
+      "description": "Centennial technology enterprise backing engineering and hardware founder programs across Colorado.",
+      "sources": [
+        "https://www.arrow.com/"
+      ]
+    },
+    {
+      "id": "aurora-economic-development-council",
+      "name": "Aurora Economic Development Council",
+      "website": "https://auroraedc.com/",
+      "hq_city": "Aurora",
+      "region": "genome-basin",
+      "sponsor_type": "economic-development",
+      "support_types": [
+        "ecosystem-ops",
+        "event-backing"
+      ],
+      "description": "Regional economic development council supporting bioscience, aerospace, and startup growth in Aurora.",
+      "sources": [
+        "https://auroraedc.com/"
+      ]
+    },
+    {
+      "id": "boulder-chamber",
+      "name": "Boulder Chamber",
+      "website": "https://boulderchamber.com/",
+      "hq_city": "Boulder",
+      "region": "photon-mountain",
+      "sponsor_type": "economic-development",
+      "support_types": [
+        "event-backing",
+        "ecosystem-ops"
+      ],
+      "description": "Boulder business association supporting founder networking, civic programs, and regional economic vitality.",
+      "sources": [
+        "https://boulderchamber.com/"
+      ]
+    },
+    {
+      "id": "bowtie",
+      "name": "Bowtie",
+      "website": "https://bowtie.co/",
+      "hq_city": "Denver",
+      "region": "photon-mountain",
+      "sponsor_type": "service-provider",
+      "support_types": [
+        "founder-perks",
+        "mentorship"
+      ],
+      "description": "Denver software engineering studio supporting local founder workshops and technical community events.",
+      "sources": [
+        "https://bowtie.co/"
+      ]
+    },
+    {
+      "id": "catalyst-campus",
+      "name": "Catalyst Campus for Technology and Innovation",
+      "website": "https://catalystcampus.org/",
+      "hq_city": "Colorado Springs",
+      "region": "space-peak",
+      "sponsor_type": "civic-nonprofit",
+      "support_types": [
+        "venue-hosting",
+        "mentorship",
+        "event-backing"
+      ],
+      "description": "Colorado Springs innovation campus linking startups, workforce training, and aerospace community programs.",
+      "sources": [
+        "https://catalystcampus.org/"
+      ]
+    },
+    {
+      "id": "clearpivot",
+      "name": "ClearPivot",
+      "website": "https://www.clearpivot.com/",
+      "hq_city": "Statewide",
+      "region": "elsewhere",
+      "sponsor_type": "service-provider",
+      "support_types": [
+        "founder-perks",
+        "mentorship"
+      ],
+      "description": "Colorado revenue operations consultancy helping startup marketing and sales teams scale.",
+      "sources": [
+        "https://www.clearpivot.com/"
+      ]
+    },
+    {
+      "id": "cochran-freund-and-young",
+      "name": "Cochran Freund & Young",
+      "website": "https://patentlegal.com/",
+      "hq_city": "Fort Collins",
+      "region": "fusion-canyon",
+      "sponsor_type": "legal-firm",
+      "support_types": [
+        "founder-perks",
+        "mentorship"
+      ],
+      "description": "Colorado intellectual property law firm advising startup founders on patents and trademarks.",
+      "sources": [
+        "https://patentlegal.com/"
+      ]
+    },
+    {
+      "id": "colorado-bioscience-association",
+      "name": "Colorado BioScience Association",
+      "website": "https://cobioscience.com/",
+      "hq_city": "Aurora",
+      "region": "genome-basin",
+      "sponsor_type": "industry-association",
+      "support_types": [
+        "event-backing",
+        "ecosystem-ops"
+      ],
+      "description": "Statewide life sciences association supporting Colorado health founders through member programming and workforce outreach.",
+      "sources": [
+        "https://cobioscience.com/"
+      ]
+    },
+    {
+      "id": "colorado-cleantech-association",
+      "name": "Colorado Cleantech Association",
+      "website": "https://www.coloradocleantech.com/",
+      "hq_city": "Denver",
+      "region": "photon-mountain",
+      "sponsor_type": "industry-association",
+      "support_types": [
+        "event-backing",
+        "ecosystem-ops"
+      ],
+      "description": "Colorado clean energy network connecting entrepreneurs, utilities, researchers, and ecosystem backers.",
+      "sources": [
+        "https://www.coloradocleantech.com/"
+      ]
+    },
+    {
+      "id": "colorado-enterprise-fund",
+      "name": "Colorado Enterprise Fund",
+      "website": "https://coloradoenterprisefund.org/",
+      "hq_city": "Statewide",
+      "region": "elsewhere",
+      "sponsor_type": "civic-nonprofit",
+      "support_types": [
+        "program-grants",
+        "mentorship"
+      ],
+      "description": "Nonprofit community lender supporting Colorado founders through small business loans and advising programs.",
+      "sources": [
+        "https://coloradoenterprisefund.org/"
+      ]
+    },
+    {
+      "id": "deloitte",
+      "name": "Deloitte",
+      "website": "https://www2.deloitte.com/us/en.html",
+      "hq_city": "Denver",
+      "region": "photon-mountain",
+      "sponsor_type": "accounting-firm",
+      "support_types": [
+        "event-backing",
+        "mentorship"
+      ],
+      "description": "Audit, tax, and advisory firm backing Colorado technology founder programs and regional events.",
+      "sources": [
+        "https://www2.deloitte.com/us/en.html"
+      ]
+    },
+    {
+      "id": "downtown-denver-partnership",
+      "name": "Downtown Denver Partnership",
+      "website": "https://www.downtowndenver.com/",
+      "hq_city": "Denver",
+      "region": "photon-mountain",
+      "sponsor_type": "economic-development",
+      "support_types": [
+        "venue-hosting",
+        "event-backing"
+      ],
+      "description": "Civic partnership backing downtown Denver startup events, public spaces, and economic programming.",
+      "sources": [
+        "https://www.downtowndenver.com/"
+      ]
+    },
+    {
+      "id": "durango-chamber-of-commerce",
+      "name": "Durango Chamber of Commerce",
+      "website": "https://durangobusiness.org/",
+      "hq_city": "Durango",
+      "region": "therma-mesa",
+      "sponsor_type": "economic-development",
+      "support_types": [
+        "event-backing",
+        "ecosystem-ops"
+      ],
+      "description": "Business association connecting startups, remote teams, and rural enterprises across Southwest Colorado.",
+      "sources": [
+        "https://durangobusiness.org/"
+      ]
+    },
+    {
+      "id": "fort-collins-area-chamber",
+      "name": "Fort Collins Area Chamber of Commerce",
+      "website": "https://fortcollinschamber.com/",
+      "hq_city": "Fort Collins",
+      "region": "fusion-canyon",
+      "sponsor_type": "economic-development",
+      "support_types": [
+        "event-backing",
+        "ecosystem-ops"
+      ],
+      "description": "Northern Colorado business association hosting founder programming and industry workforce partnerships.",
+      "sources": [
+        "https://fortcollinschamber.com/"
+      ]
+    }
+  ]
+}
