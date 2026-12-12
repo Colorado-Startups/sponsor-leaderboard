@@ -44,7 +44,7 @@ flowchart LR
 
 | Artifact | Entries | Status |
 | --- | ---: | --- |
-| [2026 directory](data/editions/2026-directory.yaml) | 12 | Unranked `honorees`, alphabetical, published `2026-12-11`. |
+| [2026 directory](data/editions/2026-directory.yaml) | 14 | Unranked `honorees`, alphabetical, published `2026-12-11`. |
 | [Impact Karma seed](data/impact-karma/2026-seed.json) | 0 eligible entries | `collecting`, `min_ratings = 5`, `top-public`, no inferred ratings. |
 | Verified April dollars edition | Pending March intake | Zero inferred sponsorship dollar totals in git. |
 

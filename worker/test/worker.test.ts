@@ -41,7 +41,7 @@ test("worker renders Core-Register UI (zero keeper art) and serves JSON bundles"
   );
   assert.equal(rfcRes.status, 200);
   const rfcBody = (await rfcRes.json()) as { resource: string; scopes_supported: string[] };
-  assert.equal(rfcBody.resource, "https://sponsorus.example.com/mcp");
+  assert.equal(rfcBody.resource, "https://sponsorus.example.com/mcp/sponsorus");
   assert.deepEqual(rfcBody.scopes_supported, ["mcp:read"]);
 
   const sseRes = await app.fetch(
@@ -49,14 +49,17 @@ test("worker renders Core-Register UI (zero keeper art) and serves JSON bundles"
   );
   assert.equal(sseRes.status, 405);
 
-  const optRes = await app.fetch(new Request("https://sponsorus.example.com/mcp", { method: "OPTIONS" }));
+  const optRes = await app.fetch(new Request("https://sponsorus.example.com/mcp/sponsorus", { method: "OPTIONS" }));
   assert.equal(optRes.status, 204);
-  assert.match(optRes.headers.get("Access-Control-Allow-Headers") ?? "", /MCP-Protocol-Version/);
+  const allowHeaders = optRes.headers.get("Access-Control-Allow-Headers") ?? "";
+  assert.match(allowHeaders, /MCP-Protocol-Version/);
+  assert.match(allowHeaders, /Mcp-Method/);
+  assert.match(allowHeaders, /Mcp-Name/);
 });
 
-test("worker handles dual-spec Streamable HTTP /mcp calls (2026-07-28 + 2025-06-18)", async () => {
+test("worker handles dual-spec Streamable HTTP /mcp and /mcp/sponsorus calls (2026-07-28 + 2025-06-18)", async () => {
   const app = createWorkerApp(distSponsors, distStats, distKarma);
-  const disc = await app.fetch(new Request("https://sponsorus.example.com/mcp"));
+  const disc = await app.fetch(new Request("https://sponsorus.example.com/mcp/sponsorus"));
   assert.equal(disc.status, 200);
   const discJson = (await disc.json()) as { id: string; protocols: string[] };
   assert.equal(discJson.id, "io.github.Colorado-Startups/sponsorus");
@@ -64,7 +67,7 @@ test("worker handles dual-spec Streamable HTTP /mcp calls (2026-07-28 + 2025-06-
   assert.ok(discJson.protocols.includes("2025-06-18"));
 
   const discoverRpc = await app.fetch(
-    new Request("https://sponsorus.example.com/mcp", {
+    new Request("https://sponsorus.example.com/mcp/sponsorus", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "server/discover" }),

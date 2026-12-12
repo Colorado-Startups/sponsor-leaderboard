@@ -6,6 +6,27 @@ import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
+import { REGION_SLUGS as MCP_REGION_SLUGS } from "../mcp/core.ts";
+import {
+  KARMA_TIERS,
+  bayesianScore,
+  decayedWeightedMean,
+  isTierPublic,
+  recencyDecayWeight,
+  tierForScore,
+  type KarmaTier,
+} from "../worker/src/tiers.ts";
+
+export {
+  KARMA_TIERS,
+  bayesianScore,
+  decayedWeightedMean,
+  isTierPublic,
+  recencyDecayWeight,
+  tierForScore,
+  type KarmaTier,
+};
+
 export const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 
 export const SPONSOR_TYPES = new Set([
@@ -28,15 +49,7 @@ export const SUPPORT_TYPES = new Set([
   "ecosystem-ops",
 ]);
 
-export const REGION_SLUGS = new Set([
-  "photon-mountain",
-  "space-peak",
-  "fusion-canyon",
-  "genome-basin",
-  "aero-plateau",
-  "therma-mesa",
-  "elsewhere",
-]);
+export const REGION_SLUGS = new Set<string>(MCP_REGION_SLUGS);
 
 export const AGGREGATORS = new Set([
   "crunchbase.com",
@@ -60,16 +73,6 @@ export const CRITERIA: Readonly<Record<string, number>> = {
   regional_reach: 10,
   reliability: 10,
 };
-
-export const KARMA_TIERS = [
-  { id: "peak-backer", label: "Peak Backer", min: 4.3, max: 5.0, tone: "positive", publicDefault: true },
-  { id: "basecamp-ally", label: "Basecamp Ally", min: 3.6, max: 4.29, tone: "positive", publicDefault: true },
-  { id: "trail-partner", label: "Trail Partner", min: 2.8, max: 3.59, tone: "neutral", publicDefault: true },
-  { id: "rocky-path", label: "Rocky Path", min: 2.0, max: 2.79, tone: "caution", publicDefault: false },
-  { id: "greedy-goblin", label: "Greedy Goblin", min: 1.0, max: 1.99, tone: "caution", publicDefault: false },
-] as const;
-
-export type KarmaTier = (typeof KARMA_TIERS)[number];
 
 const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const DIGITS_OR_DASHES = /[0-9\u2013\u2014-]/;
@@ -456,56 +459,6 @@ export function validateTracks(tracks: unknown): TracksDoc {
   return tracks as unknown as TracksDoc;
 }
 
-export function recencyDecayWeight(monthsAgo: number, halfLifeMonths = 24): number {
-  need(Number.isFinite(monthsAgo) && monthsAgo >= 0, "monthsAgo must be nonnegative");
-  need(Number.isFinite(halfLifeMonths) && halfLifeMonths > 0, "halfLifeMonths must be positive");
-  return Math.pow(0.5, monthsAgo / halfLifeMonths);
-}
-
-export function decayedWeightedMean(
-  entries: ReadonlyArray<{ score: number; monthsAgo: number }>,
-  halfLifeMonths = 24,
-): number | null {
-  if (entries.length === 0) return null;
-  let weightedSum = 0;
-  let totalWeight = 0;
-  for (const entry of entries) {
-    need(
-      typeof entry.score === "number" && Number.isFinite(entry.score) && entry.score >= 1 && entry.score <= 5,
-      "rating out of range",
-    );
-    const weight = recencyDecayWeight(entry.monthsAgo, halfLifeMonths);
-    weightedSum += entry.score * weight;
-    totalWeight += weight;
-  }
-  return totalWeight > 0 ? weightedSum / totalWeight : null;
-}
-
-export function bayesianScore(rawAvg: number, count: number, m = 10, prior = 3): number {
-  need(Number.isFinite(rawAvg) && Number.isInteger(count) && count >= 0, "invalid rating summary");
-  need(Number.isInteger(m) && m > 0 && prior >= 1 && prior <= 5, "invalid Bayesian parameters");
-  return (count * rawAvg + m * prior) / (count + m);
-}
-
-export function tierForScore(score: number): KarmaTier {
-  need(Number.isFinite(score) && score >= 1 && score <= 5, "score must be between 1 and 5");
-  if (score >= 4.3) return KARMA_TIERS[0];
-  if (score >= 3.6) return KARMA_TIERS[1];
-  if (score >= 2.8) return KARMA_TIERS[2];
-  if (score >= 2.0) return KARMA_TIERS[3];
-  return KARMA_TIERS[4];
-}
-
-export function isTierPublic(
-  tier: KarmaTier,
-  ratingsCount: number,
-  minPublicRatings = 5,
-  mode: "top-public" | "full-public" = "top-public",
-): boolean {
-  if (!Number.isInteger(ratingsCount) || ratingsCount < minPublicRatings) return false;
-  return mode === "full-public" || tier.publicDefault;
-}
-
 export function eligibleImpactKarma(
   submissions: readonly DecayedRatingSubmission[],
   tracks: unknown,
@@ -535,7 +488,7 @@ export function eligibleImpactKarma(
   if (decayed === null) return null;
   const smoothed = Math.round(bayesianScore(decayed, submissions.length, karma.bayesian.m, karma.bayesian.prior_mean) * 1000) / 1000;
   const tier = tierForScore(smoothed);
-  if (!isTierPublic(tier, submissions.length, karma.min_public_ratings, "top-public")) {
+  if (!isTierPublic(tier, submissions.length, "top-public", karma.min_public_ratings)) {
     return null;
   }
   return { score: smoothed, tier };
@@ -709,7 +662,7 @@ export function selfTest(): void {
   assert.throws(() => firstPartyHost("http://example.com/"), /plain HTTPS URL/);
   assert.equal(Math.round(recencyDecayWeight(24) * 1000) / 1000, 0.5);
   assert.equal(tierForScore(4.5).id, "peak-backer");
-  assert.equal(isTierPublic(tierForScore(2.4), 10, 5, "top-public"), false);
+  assert.equal(isTierPublic(tierForScore(2.4), 10, "top-public", 5), false);
   console.log("validate_and_build.ts --self-test passed.");
 }
 

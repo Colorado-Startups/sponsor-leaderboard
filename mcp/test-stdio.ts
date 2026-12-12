@@ -182,6 +182,49 @@ test("Sponsorus dual-spec MCP stdio handles 2026-07-28 server/discover, 2025-06-
     assert.equal(karmaPayload.min_ratings, 5);
     assert.equal(karmaPayload.visibility_mode, "top-public");
 
+    const profileRes = await srv.request("tools/call", {
+      name: "sponsor_profile",
+      arguments: { id: "boulder-chamber" },
+    });
+    const profilePayload = JSON.parse(profileRes.result?.content?.[0]?.text ?? "{}") as {
+      disclosure: string;
+      core_register_ui: boolean;
+      sponsor: { id: string; name: string } | null;
+    };
+    assert.equal(profilePayload.disclosure, "Sponsorus is an AI agent run by Colorado Startups.");
+    assert.equal(profilePayload.core_register_ui, true);
+    assert.equal(profilePayload.sponsor?.id, "boulder-chamber");
+
+    const missingProfileRes = await srv.request("tools/call", {
+      name: "sponsor_profile",
+      arguments: { id: "nonexistent-sponsor" },
+    });
+    const missingProfilePayload = JSON.parse(missingProfileRes.result?.content?.[0]?.text ?? "{}") as {
+      sponsor: unknown;
+    };
+    assert.equal(missingProfilePayload.sponsor, null);
+
+    const noIdProfileRes = await srv.request("tools/call", {
+      name: "sponsor_profile",
+      arguments: {},
+    });
+    assert.equal(noIdProfileRes.result?.isError, true);
+
+    const quadrantRes = await srv.request("tools/call", {
+      name: "sponsor_quadrant_summary",
+      arguments: {},
+    });
+    const quadrantPayload = JSON.parse(quadrantRes.result?.content?.[0]?.text ?? "{}") as {
+      disclosure: string;
+      edition: string;
+      core_register_ui: boolean;
+      quadrants: Record<string, number>;
+    };
+    assert.equal(quadrantPayload.disclosure, "Sponsorus is an AI agent run by Colorado Startups.");
+    assert.equal(quadrantPayload.edition, "2026-directory");
+    assert.equal(quadrantPayload.core_register_ui, true);
+    assert.ok((quadrantPayload.quadrants["directory-only"] ?? 0) >= 14);
+
     const badArg = await srv.request("tools/call", {
       name: "search_sponsors",
       arguments: { region: "invalid-region" },

@@ -35,7 +35,7 @@ export interface WorkerEnv {
 const CORS_HEADERS: Readonly<Record<string, string>> = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
-  "Access-Control-Allow-Headers": "Content-Type, Accept, Mcp-Session-Id, MCP-Protocol-Version",
+  "Access-Control-Allow-Headers": "Content-Type, Accept, Mcp-Session-Id, MCP-Protocol-Version, Mcp-Method, Mcp-Name",
 };
 
 function esc(value: unknown): string {
@@ -103,11 +103,11 @@ table{width:100%;border-collapse:collapse;background:var(--bg)}td,th{text-align:
 <div class="kpis">
   <div class="kpi"><strong>${sponsors.length}</strong> verified directory sponsors</div>
   <div class="kpi"><strong>C = ${BAYESIAN_PRIOR_MEAN.toFixed(1)}, m = ${BAYESIAN_SHRINKAGE_M}</strong> Impact Karma (${DECAY_HALF_LIFE_MONTHS}m decay, N >= ${RATING_MIN_PUBLIC} top-public)</div>
-  <div class="kpi"><strong>${esc(origin)}/mcp</strong> Dual-spec MCP (2026-07-28 + 2025-06-18)</div>
+  <div class="kpi"><strong>${esc(origin)}/mcp/sponsorus</strong> Dual-spec MCP (2026-07-28 + 2025-06-18)</div>
 </div>
 <div class="card">
   <h2>Open Data &amp; Feeds</h2>
-  <p><a class="btn" href="/sponsors.json">sponsors.json</a> <a href="/stats.json">stats.json</a> | <a href="/impact-karma.json">impact-karma.json</a> | <a href="/mcp">/mcp discovery</a></p>
+  <p><a class="btn" href="/sponsors.json">sponsors.json</a> <a href="/stats.json">stats.json</a> | <a href="/impact-karma.json">impact-karma.json</a> | <a href="/mcp/sponsorus">/mcp/sponsorus discovery</a></p>
 </div>
 <div class="card">
   <h2>Regional Coverage</h2>
@@ -158,7 +158,7 @@ export function createWorkerApp(
       if (url.pathname === "/.well-known/oauth-protected-resource" && request.method === "GET") {
         return new Response(
           JSON.stringify({
-            resource: `${url.origin}/mcp`,
+            resource: `${url.origin}/mcp/sponsorus`,
             scopes_supported: ["mcp:read"],
             bearer_methods_supported: [],
             resource_documentation: "https://github.com/Colorado-Startups/sponsor-leaderboard",
@@ -166,7 +166,7 @@ export function createWorkerApp(
           { headers: { "Content-Type": "application/json; charset=utf-8", ...CORS_HEADERS } },
         );
       }
-      if (url.pathname === "/mcp") {
+      if (url.pathname === "/mcp" || url.pathname === "/mcp/sponsorus") {
         if (request.method === "GET") {
           const accept = (request.headers.get("accept") ?? "").toLowerCase();
           if (accept.includes("text/event-stream")) {
@@ -182,7 +182,7 @@ export function createWorkerApp(
               title: SERVER_INFO.title,
               transport: "streamable-http",
               protocols: [...SUPPORTED_PROTOCOL_VERSIONS],
-              mcp: `${url.origin}/mcp`,
+              mcp: `${url.origin}/mcp/sponsorus`,
               instructions: DISCLOSURE,
               readOnly: true,
             }),

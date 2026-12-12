@@ -139,10 +139,10 @@ test("Impact Karma Bayesian shrinkage (C=3.0, m=10), 24m recency decay, and N>=5
   assert.equal(tierForScore(2.4).id, "rocky-path");
   assert.equal(tierForScore(1.5).id, "greedy-goblin");
 
-  assert.equal(isTierPublic(tierForScore(4.6), 4, 5, "top-public"), false);
-  assert.equal(isTierPublic(tierForScore(4.6), 5, 5, "top-public"), true);
-  assert.equal(isTierPublic(tierForScore(2.4), 10, 5, "top-public"), false);
-  assert.equal(isTierPublic(tierForScore(2.4), 10, 5, "full-public"), true);
+  assert.equal(isTierPublic(tierForScore(4.6), 4, "top-public", 5), false);
+  assert.equal(isTierPublic(tierForScore(4.6), 5, "top-public", 5), true);
+  assert.equal(isTierPublic(tierForScore(2.4), 10, "top-public", 5), false);
+  assert.equal(isTierPublic(tierForScore(2.4), 10, "full-public", 5), true);
 
   const highRating = {
     founder_value: 5,

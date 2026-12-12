@@ -282,6 +282,14 @@ export function createSponsorusCore(
           capabilities: { tools: {} },
           instructions: DISCLOSURE,
           serverInfo: SERVER_INFO,
+          _meta: {
+            "io.modelcontextprotocol/serverInfo": {
+              name: SERVER_INFO.name,
+              title: SERVER_INFO.title,
+              version: SERVER_INFO.version,
+              description: DISCLOSURE,
+            },
+          },
         };
       } else if (raw.method === "initialize") {
         // MCP 2025-06-18 (and backward-compatible) handshake.
