@@ -62,6 +62,7 @@ flowchart LR
 | Resource | Link |
 | --- | --- |
 | Public Project Board | [Sponsor Leaderboard (#40)](https://github.com/orgs/Colorado-Startups/projects/40) |
+| Repository Issues | [Bugs & Prioritized Queue](https://github.com/Colorado-Startups/sponsor-leaderboard/issues) |
 | Visual Wiki | [Home](docs/wiki/Home.md) |
 | Scoring Spec | [Dual-Pillar Scoring](docs/wiki/Dual-Pillar-Scoring.md) |
 | MCP Guide | [Sponsorus MCP](docs/wiki/Sponsorus-MCP.md) |
