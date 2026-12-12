@@ -1,0 +1,22 @@
+{
+  "edition": "2026-directory",
+  "sponsor_count": 14,
+  "regions": {
+    "aero-plateau": 1,
+    "elsewhere": 2,
+    "fusion-canyon": 2,
+    "genome-basin": 2,
+    "photon-mountain": 5,
+    "space-peak": 1,
+    "therma-mesa": 1
+  },
+  "sponsor_types": {
+    "accounting-firm": 1,
+    "civic-nonprofit": 2,
+    "corporate-partner": 1,
+    "economic-development": 5,
+    "industry-association": 2,
+    "legal-firm": 1,
+    "service-provider": 2
+  }
+}
