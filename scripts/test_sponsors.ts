@@ -342,9 +342,9 @@ test("optional additive geo fields (address, lat, lon, geo_source) parse and val
     writeFileSync(
       yamlPath,
       [
-        'id: boulder-chamber',
-        'name: "Boulder Chamber"',
-        'website: "https://boulderchamber.com/"',
+        'id: example-sponsor',
+        'name: "Example Sponsor"',
+        'website: "https://example.com/"',
         'hq_city: "Boulder"',
         'region: photon-mountain',
         'sponsor_type: civic-nonprofit',
@@ -352,11 +352,11 @@ test("optional additive geo fields (address, lat, lon, geo_source) parse and val
         '  - "ecosystem-ops"',
         'description: "Supports Boulder startups and community programs across the corridor."',
         'sources:',
-        '  - "https://boulderchamber.com/"',
-        'address: "2440 Pearl St, Boulder, CO 80302"',
+        '  - "https://example.com/"',
+        'address: "100 Example St, Boulder, CO 80302"',
         'lat: 40.0218',
         'lon: -105.2633',
-        'geo_source: "https://boulderchamber.com/contact/"',
+        'geo_source: "https://example.com/contact/"',
         "",
       ].join("\n"),
       "utf8",
@@ -364,19 +364,31 @@ test("optional additive geo fields (address, lat, lon, geo_source) parse and val
     const loaded = loadYaml(yamlPath);
     assert.equal(loaded.lat, 40.0218);
     assert.equal(loaded.lon, -105.2633);
-    assert.equal(validateSponsor(loaded, "boulder-chamber.yaml"), "boulderchamber.com");
+    assert.equal(validateSponsor(loaded, "example-sponsor.yaml"), "example.com");
 
     const badLat = clone(loaded);
     badLat.lat = 95;
-    assert.throws(() => validateSponsor(badLat, "boulder-chamber.yaml"), /invalid lat/);
+    assert.throws(() => validateSponsor(badLat, "example-sponsor.yaml"), /invalid lat/);
+
+    const badLon = clone(loaded);
+    badLon.lon = -190;
+    assert.throws(() => validateSponsor(badLon, "example-sponsor.yaml"), /invalid lon/);
+
+    const badAddr = clone(loaded);
+    badAddr.address = "";
+    assert.throws(() => validateSponsor(badAddr, "example-sponsor.yaml"), /invalid address/);
 
     const unpaired = clone(loaded);
     delete unpaired.lon;
-    assert.throws(() => validateSponsor(unpaired, "boulder-chamber.yaml"), /lat and lon must appear together/);
+    assert.throws(() => validateSponsor(unpaired, "example-sponsor.yaml"), /lat and lon must appear together/);
+
+    const httpSource = clone(loaded);
+    httpSource.geo_source = "http://example.com/contact/";
+    assert.throws(() => validateSponsor(httpSource, "example-sponsor.yaml"), /plain HTTPS URL/);
 
     const offDomain = clone(loaded);
     offDomain.geo_source = "https://other-sponsor.invalid/contact/";
-    assert.throws(() => validateSponsor(offDomain, "boulder-chamber.yaml"), /geo_source must be an official sponsor domain/);
+    assert.throws(() => validateSponsor(offDomain, "example-sponsor.yaml"), /geo_source must be an official sponsor domain/);
   } finally {
     rmSync(folder, { recursive: true, force: true });
   }
