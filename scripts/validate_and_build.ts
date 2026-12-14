@@ -87,6 +87,7 @@ const REQUIRED_SPONSOR_KEYS = new Set([
   "description",
   "sources",
 ]);
+const OPTIONAL_SPONSOR_KEYS = new Set(["address", "lat", "lon", "geo_source"]);
 const EDITION_KEYS = new Set(["id", "title", "kind", "published", "summary", "method", "entries"]);
 
 export type YamlScalar = string | number;
@@ -102,6 +103,10 @@ export interface SponsorRecord {
   support_types: string[];
   description: string;
   sources: string[];
+  address?: string;
+  lat?: number;
+  lon?: number;
+  geo_source?: string;
 }
 
 export interface TrackCriterion {
@@ -198,8 +203,8 @@ function scalar(text: string): YamlScalar {
     need(typeof value === "string", "expected quoted string");
     return value;
   }
-  if (/^[0-9]+$/.test(text)) {
-    return Number.parseInt(text, 10);
+  if (/^-?[0-9]+(?:\.[0-9]+)?$/.test(text)) {
+    return Number.parseFloat(text);
   }
   need(SLUG.test(text), `unsupported YAML scalar: ${text}`);
   return text;
@@ -337,7 +342,24 @@ export function validateSponsor(record: unknown, filename: string): string {
     need(Object.hasOwn(record, req), `${filename}: missing sponsor field ${req}`);
   }
   for (const key of keys) {
-    need(REQUIRED_SPONSOR_KEYS.has(key), `${filename}: unknown sponsor field ${key}`);
+    need(REQUIRED_SPONSOR_KEYS.has(key) || OPTIONAL_SPONSOR_KEYS.has(key), `${filename}: unknown sponsor field ${key}`);
+  }
+  if ("address" in record) {
+    assertString(record.address, "address", 200);
+  }
+  need(("lat" in record) === ("lon" in record), `${filename}: lat and lon must appear together`);
+  if ("lat" in record && "lon" in record) {
+    need(
+      typeof record.lat === "number" && Number.isFinite(record.lat) && record.lat >= -90 && record.lat <= 90,
+      `${filename}: invalid lat`,
+    );
+    need(
+      typeof record.lon === "number" && Number.isFinite(record.lon) && record.lon >= -180 && record.lon <= 180,
+      `${filename}: invalid lon`,
+    );
+  }
+  if ("geo_source" in record) {
+    firstPartyHost(record.geo_source);
   }
   need(
     typeof record.id === "string" && SLUG.test(record.id) && filename === `${record.id}.yaml`,

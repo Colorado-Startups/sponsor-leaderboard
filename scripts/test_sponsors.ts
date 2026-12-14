@@ -334,3 +334,46 @@ test("product.lock, bump.yml, and leaderboard.config.yaml match rubric and upstr
     assert.equal(Math.round(c.weight * 100), CRITERIA[c.id]);
   }
 });
+
+test("optional additive geo fields (address, lat, lon, geo_source) parse and validate", () => {
+  const folder = mkdtempSync(join(tmpdir(), "sponsor-geo-"));
+  try {
+    const yamlPath = join(folder, "geo.yaml");
+    writeFileSync(
+      yamlPath,
+      [
+        'id: boulder-chamber',
+        'name: "Boulder Chamber"',
+        'website: "https://boulderchamber.com/"',
+        'hq_city: "Boulder"',
+        'region: photon-mountain',
+        'sponsor_type: civic-nonprofit',
+        'support_types:',
+        '  - "ecosystem-ops"',
+        'description: "Supports Boulder startups and community programs across the corridor."',
+        'sources:',
+        '  - "https://boulderchamber.com/"',
+        'address: "2440 Pearl St, Boulder, CO 80302"',
+        'lat: 40.0218',
+        'lon: -105.2633',
+        'geo_source: "https://boulderchamber.com/contact/"',
+        "",
+      ].join("\n"),
+      "utf8",
+    );
+    const loaded = loadYaml(yamlPath);
+    assert.equal(loaded.lat, 40.0218);
+    assert.equal(loaded.lon, -105.2633);
+    assert.equal(validateSponsor(loaded, "boulder-chamber.yaml"), "boulderchamber.com");
+
+    const badLat = clone(loaded);
+    badLat.lat = 95;
+    assert.throws(() => validateSponsor(badLat, "boulder-chamber.yaml"), /invalid lat/);
+
+    const unpaired = clone(loaded);
+    delete unpaired.lon;
+    assert.throws(() => validateSponsor(unpaired, "boulder-chamber.yaml"), /lat and lon must appear together/);
+  } finally {
+    rmSync(folder, { recursive: true, force: true });
+  }
+});
