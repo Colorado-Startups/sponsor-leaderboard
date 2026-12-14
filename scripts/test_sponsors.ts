@@ -373,6 +373,10 @@ test("optional additive geo fields (address, lat, lon, geo_source) parse and val
     const unpaired = clone(loaded);
     delete unpaired.lon;
     assert.throws(() => validateSponsor(unpaired, "boulder-chamber.yaml"), /lat and lon must appear together/);
+
+    const offDomain = clone(loaded);
+    offDomain.geo_source = "https://other-sponsor.invalid/contact/";
+    assert.throws(() => validateSponsor(offDomain, "boulder-chamber.yaml"), /geo_source must be an official sponsor domain/);
   } finally {
     rmSync(folder, { recursive: true, force: true });
   }

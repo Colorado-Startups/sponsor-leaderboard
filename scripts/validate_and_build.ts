@@ -358,9 +358,6 @@ export function validateSponsor(record: unknown, filename: string): string {
       `${filename}: invalid lon`,
     );
   }
-  if ("geo_source" in record) {
-    firstPartyHost(record.geo_source);
-  }
   need(
     typeof record.id === "string" && SLUG.test(record.id) && filename === `${record.id}.yaml`,
     `${filename}: id mismatch`,
@@ -387,6 +384,9 @@ export function validateSponsor(record: unknown, filename: string): string {
     record.sources.every((source) => firstPartyHost(source) === host),
     "sources must be official sponsor domains",
   );
+  if ("geo_source" in record) {
+    need(firstPartyHost(record.geo_source) === host, `${filename}: geo_source must be an official sponsor domain`);
+  }
   return host;
 }
 
