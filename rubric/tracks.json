@@ -8,9 +8,9 @@
   "tracks": [
     {
       "id": "community-sponsor-dollars",
-      "title": "3-Year Verified Community Sponsor Dollars",
+      "title": "Past-Year Verified Amount Sponsored",
       "kind": "verified",
-      "window_years": 3,
+      "window_years": 1,
       "metric": "verified_usd_sponsored_into_colorado_startup_community",
       "currency": "USD",
       "scope_rule": "Only verified cash and documented program sponsorship dollars supporting Colorado startup founders and community events qualify; raw contracts and private invoices never enter git.",
@@ -58,7 +58,7 @@
         },
         {
           "id": "grassroots_commitment",
-          "title": "Colorado Grassroots Commitment",
+          "title": "World Impact, Goodwill & Grassroots Benefit",
           "weight": 0.15
         },
         {

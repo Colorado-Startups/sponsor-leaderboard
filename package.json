@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "license": "Apache-2.0",
   "type": "module",
-  "description": "Colorado Sponsor Leaderboard: 3-year verified Community Sponsor Dollars ($), 7-criteria Impact Karma, Core-Register UI, and Sponsorus MCP.",
+  "description": "Colorado Sponsor Leaderboard: past-year verified Amount Sponsored ($), 7-criteria Impact Karma, Core-Register UI, and Sponsorus MCP.",
   "engines": {
     "node": ">=24"
   },
