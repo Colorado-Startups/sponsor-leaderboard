@@ -5,15 +5,15 @@ Sponsorus is an AI agent run by Colorado Startups.
 ```mermaid
 flowchart LR
   L1["Layer 1: Verified Sponsor Directory (A to Z)"] --> Q["2D Dollars x Impact Karma Quadrant"]
-  L2["Layer 2: 3-Year Community Sponsor Dollars ($) (March -> April, 90d purge)"] --> Q
+  L2["Layer 2: Past-Year Amount Sponsored ($) (March -> April, 90d purge)"] --> Q
   L3["Layer 3: Impact Karma (m=10, C=3.0, 24m decay, N>=5 top-public)"] --> Q
 ```
 
-## Pillar 1: 3-Year Verified Community Sponsor Dollars (`$`)
+## Pillar 1: Past-Year Verified Amount Sponsored (`$`)
 
 | Rule | Policy |
 | --- | --- |
-| Window | Rolling three years of verified cash and in-kind community sponsorship into Colorado startup programs and events |
+| Window | Past year (rolling twelve months) of verified cash and in-kind community sponsorship into Colorado startup programs and events |
 | Intake month | March via private Cloudflare D1 intake |
 | Reveal month | Early April after Paul verifies qualifying sponsorship receipts |
 | Raw contract purge | All private contracts, invoices, and intake sheets purge `90` days after publication |
@@ -36,7 +36,7 @@ flowchart LR
 | `founder_value` | Direct Founder Value & Perks | `0.20` |
 | `program_backing` | Year-Round Event & Program Backing | `0.20` |
 | `low_pitch_respect` | Zero-Spam & Low-Pitch Respect | `0.15` |
-| `grassroots_commitment` | Colorado Grassroots Commitment | `0.15` |
+| `grassroots_commitment` | World Impact, Goodwill & Grassroots Benefit | `0.15` |
 | `mentor_access` | Access to Mentors & Resources | `0.10` |
 | `regional_reach` | Inclusivity Across Colorado Regions | `0.10` |
 | `reliability` | Follow-Through & Reliability | `0.10` |

@@ -19,7 +19,11 @@
       "description": "Centennial technology enterprise backing engineering and hardware founder programs across Colorado.",
       "sources": [
         "https://www.arrow.com/"
-      ]
+      ],
+      "address": "9151 East Panorama Circle, Centennial, Colorado 80112",
+      "lat": 39.580059,
+      "lon": -104.882005,
+      "geo_source": "https://www.sec.gov/Archives/edgar/data/7536/000000753625000035/arw-20250627.htm"
     },
     {
       "id": "aurora-economic-development-council",
@@ -35,7 +39,11 @@
       "description": "Regional economic development council supporting bioscience, aerospace, and startup growth in Aurora.",
       "sources": [
         "https://auroraedc.com/"
-      ]
+      ],
+      "address": "12510 E Iliff, Ave Ste 115, Aurora, Colorado 80014",
+      "lat": 39.674847,
+      "lon": -104.842322,
+      "geo_source": "https://auroraedc.com/"
     },
     {
       "id": "boulder-chamber",
@@ -51,7 +59,11 @@
       "description": "Boulder business association supporting founder networking, civic programs, and regional economic vitality.",
       "sources": [
         "https://boulderchamber.com/"
-      ]
+      ],
+      "address": "2440 Pearl St, Boulder, Colorado 80302",
+      "lat": 40.02113,
+      "lon": -105.263885,
+      "geo_source": "https://www.boulderchamber.com/"
     },
     {
       "id": "bowtie",
@@ -84,7 +96,11 @@
       "description": "Colorado Springs innovation campus linking startups, workforce training, and aerospace community programs.",
       "sources": [
         "https://catalystcampus.org/"
-      ]
+      ],
+      "address": "555 E. Pikes Peak Ave, Suite 120, Colorado Springs, Colorado 80903",
+      "lat": 38.833388,
+      "lon": -104.813929,
+      "geo_source": "https://catalystcampus.org/locations/"
     },
     {
       "id": "clearpivot",
@@ -116,7 +132,11 @@
       "description": "Colorado intellectual property law firm advising startup founders on patents and trademarks.",
       "sources": [
         "https://patentlegal.com/"
-      ]
+      ],
+      "address": "2026 Caribou Drive, Suite 201, Fort Collins, Colorado 80525",
+      "lat": 40.530791,
+      "lon": -105.04059,
+      "geo_source": "https://patentlegal.com/contact-us/"
     },
     {
       "id": "colorado-bioscience-association",
@@ -132,7 +152,11 @@
       "description": "Statewide life sciences association supporting Colorado health founders through member programming and workforce outreach.",
       "sources": [
         "https://cobioscience.com/"
-      ]
+      ],
+      "address": "600 Grant St, Suite 306, Denver, Colorado 80203",
+      "lat": 39.725686,
+      "lon": -104.983545,
+      "geo_source": "https://cobioscience.com/contact/"
     },
     {
       "id": "colorado-cleantech-association",
@@ -148,14 +172,18 @@
       "description": "Colorado clean energy network connecting entrepreneurs, utilities, researchers, and ecosystem backers.",
       "sources": [
         "https://www.coloradocleantech.com/"
-      ]
+      ],
+      "address": "1607 Cole Blvd, Building 16, Lakewood, Colorado 80401",
+      "lat": 39.740005,
+      "lon": -105.153943,
+      "geo_source": "https://www.cleantechalliance.org/members/"
     },
     {
       "id": "colorado-enterprise-fund",
       "name": "Colorado Enterprise Fund",
       "website": "https://coloradoenterprisefund.org/",
       "hq_city": "Statewide",
-      "region": "elsewhere",
+      "region": "genome-basin",
       "sponsor_type": "civic-nonprofit",
       "support_types": [
         "program-grants",
@@ -164,7 +192,11 @@
       "description": "Nonprofit community lender supporting Colorado founders through small business loans and advising programs.",
       "sources": [
         "https://coloradoenterprisefund.org/"
-      ]
+      ],
+      "address": "1888 Sherman Street, Suite 530, Denver, Colorado 80203",
+      "lat": 39.746006,
+      "lon": -104.984778,
+      "geo_source": "https://coloradoenterprisefund.org/"
     },
     {
       "id": "deloitte",
@@ -180,7 +212,11 @@
       "description": "Audit, tax, and advisory firm backing Colorado technology founder programs and regional events.",
       "sources": [
         "https://www2.deloitte.com/us/en.html"
-      ]
+      ],
+      "address": "1601 Wewatta St, Suite 400, Denver, Colorado 80202",
+      "lat": 39.753275,
+      "lon": -105.002579,
+      "geo_source": "https://www.deloitte.com/us/en/pages/about-us/articles/denver.html"
     },
     {
       "id": "downtown-denver-partnership",
@@ -196,7 +232,11 @@
       "description": "Civic partnership backing downtown Denver startup events, public spaces, and economic programming.",
       "sources": [
         "https://www.downtowndenver.com/"
-      ]
+      ],
+      "address": "1515 Arapahoe St, Tower 3, Suite 100, Denver, Colorado 80202",
+      "lat": 39.74714,
+      "lon": -104.996723,
+      "geo_source": "https://www.downtowndenver.com/"
     },
     {
       "id": "durango-chamber-of-commerce",
@@ -212,7 +252,11 @@
       "description": "Business association connecting startups, remote teams, and rural enterprises across Southwest Colorado.",
       "sources": [
         "https://durangobusiness.org/"
-      ]
+      ],
+      "address": "2301 Main Ave, Durango, Colorado 81301",
+      "lat": 37.288513,
+      "lon": -107.875812,
+      "geo_source": "https://www.uschamber.com/co/colorado/durango/durango-chamber-of-commerce-2"
     },
     {
       "id": "fort-collins-area-chamber",
@@ -228,7 +272,11 @@
       "description": "Northern Colorado business association hosting founder programming and industry workforce partnerships.",
       "sources": [
         "https://fortcollinschamber.com/"
-      ]
+      ],
+      "address": "225 S. Meldrum St, Fort Collins, Colorado 80521",
+      "lat": 40.585246,
+      "lon": -105.082579,
+      "geo_source": "https://fortcollinschamber.com/"
     }
   ]
 }

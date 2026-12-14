@@ -24,7 +24,7 @@ flowchart LR
 | --- | --- |
 | `search_sponsors` | Filter verified directory sponsors by text query, city, region slug, category, or support type |
 | `sponsor_profile` | Fetch first-party profile, region, and support types for a single sponsor ID |
-| `top_community_sponsors` | Query annual 3-year verified Community Sponsor Dollars (`$`) standings when published |
+| `top_community_sponsors` | Query annual past-year verified Amount Sponsored (`$`) standings when published |
 | `sponsor_impact_karma` | Query 7-criteria Bayesian and 24-month decayed Impact Karma aggregates |
 | `sponsor_quadrant_summary` | Summarize Core-Register UI placement across the 2D Dollars x Impact Karma quadrants |
 

@@ -7,7 +7,7 @@ flowchart LR
   S["Official sponsor websites"] --> D["Verified Sponsor Directory (A to Z)"]
   D --> SP["Sponsorus: AI agent run by Colorado Startups"]
   SP --> UI["Core-Register UI (Zero keeper art beside sponsor logos)"]
-  M["March private D1 receipt intake"] --> P["Paul verifies 3-Year Community Sponsor Dollars ($)"]
+  M["March private D1 receipt intake"] --> P["Paul verifies Past-Year Amount Sponsored ($)"]
   P --> A["Early April verified ranking + 90-day purge"]
   R["Verified founder ratings (N >= 5)"] --> K["Impact Karma (m=10, C=3.0, 24m decay, top-public)"]
 ```
@@ -16,7 +16,7 @@ flowchart LR
 
 | Pillar | Measure | Publication rule |
 | --- | --- | --- |
-| Community Sponsor Dollars (`$`) | Three-year verified USD invested into Colorado startup community programs and events. | March private D1 intake, Paul verifies receipts, early April ranking. Raw contracts and receipts purge ninety days after publication. |
+| Community Sponsor Dollars (`$`) | Past-year verified USD invested into Colorado startup community programs and events. | March private D1 intake, Paul verifies receipts, early April ranking. Raw contracts and receipts purge ninety days after publication. |
 | Impact Karma | Seven founder and organizer criteria rated from `1` to `5`. | Cloudflare Turnstile and one-click email verification. Bayesian prior `C = 3.0` with `m = 10`, `24`-month decay half-life, `N >= 5` minimum public quorum, and `top-public` visibility. |
 
 ## Core-Register UI standard

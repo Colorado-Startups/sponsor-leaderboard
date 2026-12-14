@@ -202,7 +202,7 @@ export function createSponsorusCore(
         reveal_window: "Early April",
         raw_contracts_purge_days: 90,
         entries: [],
-        note: "No verified 3-year Community Sponsor Dollars ($) ranking has been published yet.",
+        note: "No verified past-year Amount Sponsored ($) ranking has been published yet.",
       };
     }
 

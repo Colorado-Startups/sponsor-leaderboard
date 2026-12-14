@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Unit tests for Sponsor Leaderboard directory, 3-year Community Sponsor Dollars rubric, and Impact Karma scoring.
+// Unit tests for Sponsor Leaderboard directory, Past-Year Verified Amount Sponsored ($) rubric, and Impact Karma scoring.
 import assert from "node:assert/strict";
 import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -103,10 +103,10 @@ test("duplicate sponsor website host is rejected", () => {
   }
 });
 
-test("dual-pillar rubric: 3-year March->April Community Sponsor Dollars + 7-criteria Impact Karma", () => {
+test("dual-pillar rubric: past-year March->April Amount Sponsored + 7-criteria Impact Karma", () => {
   const validated = validateTracks(tracksDoc);
   assert.equal(validated.core_register_ui, true);
-  assert.equal(validated.tracks[0].window_years, 3);
+  assert.equal(validated.tracks[0].window_years, 1);
   assert.equal(validated.tracks[0].collection_month, "March");
   assert.equal(validated.tracks[0].announcement, "Early April");
   assert.equal(validated.tracks[0].raw_contracts_purge_days_after_publish, 90);
@@ -299,7 +299,7 @@ test("product.lock, bump.yml, and leaderboard.config.yaml match rubric and upstr
   const proof = config.proof as Record<string, ConfigValue>;
   assert.equal(proof.unit, "usd");
   assert.equal(tracks.tracks[0].currency, "USD");
-  assert.ok(String(proof.metricName).includes("3-Year Verified Community Sponsor Dollars"));
+  assert.ok(String(proof.metricName).includes("Past-Year Verified Amount Sponsored"));
   assert.ok(String(proof.metricName).includes("$"));
   assert.equal(proof.rollingYears, tracks.tracks[0].window_years);
   assert.equal(proof.intakeMonth, tracks.tracks[0].collection_month);
@@ -386,9 +386,13 @@ test("optional additive geo fields (address, lat, lon, geo_source) parse and val
     httpSource.geo_source = "http://example.com/contact/";
     assert.throws(() => validateSponsor(httpSource, "example-sponsor.yaml"), /plain HTTPS URL/);
 
+    const publicGeo = clone(loaded);
+    publicGeo.geo_source = "https://www.sec.gov/Archives/edgar/data/7536/000000753625000035/arw-20250627.htm";
+    assert.equal(validateSponsor(publicGeo, "example-sponsor.yaml"), "example.com");
+
     const offDomain = clone(loaded);
     offDomain.geo_source = "https://other-sponsor.invalid/contact/";
-    assert.throws(() => validateSponsor(offDomain, "example-sponsor.yaml"), /geo_source must be an official sponsor domain/);
+    assert.throws(() => validateSponsor(offDomain, "example-sponsor.yaml"), /geo_source must be an official sponsor or public record/);
   } finally {
     rmSync(folder, { recursive: true, force: true });
   }

@@ -290,6 +290,21 @@ export function loadYaml(path: string): Record<string, unknown> {
   return parsed;
 }
 
+export const APPROVED_PUBLIC_GEO_HOSTS: ReadonlySet<string> = new Set([
+  "cleantechalliance.org",
+  "deloitte.com",
+  "sec.gov",
+  "uschamber.com",
+]);
+
+function isApprovedGeoHost(geoHost: string, websiteHost: string): boolean {
+  if (geoHost === websiteHost) return true;
+  for (const approved of APPROVED_PUBLIC_GEO_HOSTS) {
+    if (geoHost === approved || geoHost.endsWith(`.${approved}`)) return true;
+  }
+  return false;
+}
+
 export function firstPartyHost(url: unknown): string {
   need(typeof url === "string", "source URL must be a string");
   need(!/\s/.test(url) && url.startsWith("https://"), "source must use a plain HTTPS URL");
@@ -385,7 +400,8 @@ export function validateSponsor(record: unknown, filename: string): string {
     "sources must be official sponsor domains",
   );
   if ("geo_source" in record) {
-    need(firstPartyHost(record.geo_source) === host, `${filename}: geo_source must be an official sponsor domain`);
+    const geoHost = firstPartyHost(record.geo_source);
+    need(isApprovedGeoHost(geoHost, host), `${filename}: geo_source must be an official sponsor or public record domain`);
   }
   return host;
 }
@@ -416,7 +432,7 @@ export function validateTracks(tracks: unknown): TracksDoc {
   need(
     dollars.id === "community-sponsor-dollars" &&
       dollars.kind === "verified" &&
-      dollars.window_years === 3 &&
+      dollars.window_years === 1 &&
       dollars.metric === "verified_usd_sponsored_into_colorado_startup_community" &&
       dollars.currency === "USD" &&
       typeof dollars.scope_rule === "string" &&
