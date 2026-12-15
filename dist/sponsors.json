@@ -106,8 +106,8 @@
       "id": "clearpivot",
       "name": "ClearPivot",
       "website": "https://www.clearpivot.com/",
-      "hq_city": "Statewide",
-      "region": "elsewhere",
+      "hq_city": "Centennial",
+      "region": "aero-plateau",
       "sponsor_type": "service-provider",
       "support_types": [
         "founder-perks",
@@ -116,7 +116,11 @@
       "description": "Colorado revenue operations consultancy helping startup marketing and sales teams scale.",
       "sources": [
         "https://www.clearpivot.com/"
-      ]
+      ],
+      "address": "7862 S Ivy Ct, Centennial, Colorado 80112",
+      "lat": 39.573655,
+      "lon": -104.922137,
+      "geo_source": "https://www.clearpivot.com/contact"
     },
     {
       "id": "cochran-freund-and-young",
