@@ -69,7 +69,7 @@ jobs:
           if status=$(curl --silent --show-error --max-time 15 --output "$body" --write-out '%{http_code}' \
             --header 'Content-Type: application/json' \
             --header 'Accept: application/json, text/event-stream' \
-            --data '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2026-07-28","capabilities":{},"clientInfo":{"name":"sponsorus-registry-health","version":"1.0.0"}}}' \
+            --data '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-11-25","capabilities":{},"clientInfo":{"name":"sponsorus-registry-health","version":"1.0.0"}}}' \
             https://coloradostartups.org/mcp/sponsorus) && [ "$status" = 200 ] && node - "$body" <<'NODE'
           const { readFileSync } = require("node:fs");
           const body = readFileSync(process.argv[2], "utf8");
@@ -92,6 +92,7 @@ jobs:
                 message.id === 1 &&
                 message.result &&
                 typeof message.result === "object" &&
+                message.result.protocolVersion === "2025-11-25" &&
                 message.result.serverInfo &&
                 typeof message.result.serverInfo === "object"
               ) {
