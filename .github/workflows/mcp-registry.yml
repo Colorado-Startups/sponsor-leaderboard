@@ -69,7 +69,7 @@ jobs:
           if status=$(curl --silent --show-error --max-time 15 --output "$body" --write-out '%{http_code}' \
             --header 'Content-Type: application/json' \
             --header 'Accept: application/json, text/event-stream' \
-            --data '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-06-18","capabilities":{},"clientInfo":{"name":"sponsorus-registry-health","version":"1.0.0"}}}' \
+            --data '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-11-25","capabilities":{},"clientInfo":{"name":"sponsorus-registry-health","version":"1.0.0"}}}' \
             https://coloradostartups.org/mcp/sponsorus) && [ "$status" = 200 ] && node - "$body" <<'NODE'
           const { readFileSync } = require("node:fs");
           const body = readFileSync(process.argv[2], "utf8");
@@ -92,6 +92,7 @@ jobs:
                 message.id === 1 &&
                 message.result &&
                 typeof message.result === "object" &&
+                message.result.protocolVersion === "2025-11-25" &&
                 message.result.serverInfo &&
                 typeof message.result.serverInfo === "object"
               ) {
@@ -109,6 +110,70 @@ jobs:
             echo "::notice::Sponsorus MCP initialize response is not ready (HTTP ${status:-unreachable}); skipping registry publish."
           fi
 
+      - name: Check if server.json version is already published
+        id: version_check
+        if: github.ref == 'refs/heads/main'
+        run: |
+          set -euo pipefail
+          node --input-type=module - <<'JS' >> "$GITHUB_OUTPUT"
+          import fs from "node:fs";
+          import { isDeepStrictEqual } from "node:util";
+          function normalizeServer(val, path = []) {
+            if (path.length === 2 && path[0] === "_meta" && path[1] === "io.modelcontextprotocol.registry/publisher-provided") {
+              return val === null || (typeof val === "object" && !Array.isArray(val) && Object.keys(val).length === 0)
+                ? undefined
+                : val;
+            }
+            if (Array.isArray(val)) {
+              const items = val
+                .map((item, idx) => normalizeServer(item, [...path, String(idx)]))
+                .filter((item) => item !== undefined);
+              return path.length > 0 && items.length === 0 ? undefined : items;
+            }
+            if (val !== null && typeof val === "object") {
+              const out = {};
+              for (const [key, raw] of Object.entries(val)) {
+                const next = normalizeServer(raw, [...path, key]);
+                const omitEmpty = next === undefined || next === null || next === "" || next === false;
+                if (!omitEmpty) {
+                  out[key] = next;
+                }
+              }
+              const isVariableEntry = path.length >= 2 && path[path.length - 2] === "variables";
+              return path.length > 0 && !isVariableEntry && Object.keys(out).length === 0 ? undefined : out;
+            }
+            return val;
+          }
+          const pkg = JSON.parse(fs.readFileSync("server.json", "utf8"));
+          const name = String(pkg.name || "");
+          const version = String(pkg.version || "");
+          const url = `https://registry.modelcontextprotocol.io/v0.1/servers/${encodeURIComponent(name)}/versions/${encodeURIComponent(version)}`;
+          let live = null;
+          try {
+            const res = await fetch(url, { signal: AbortSignal.timeout(15_000) });
+            if (res.status === 200) {
+              live = await res.json();
+            } else if (res.status !== 404) {
+              console.error(`Registry lookup returned HTTP ${res.status} for ${name}@${version}`);
+            }
+          } catch (err) {
+            console.error(`Registry lookup failed for ${name}@${version}: ${err instanceof Error ? err.message : String(err)}`);
+          }
+          if (live !== null) {
+            if (isDeepStrictEqual(normalizeServer(pkg), normalizeServer(live?.server))) {
+              console.log("already_published=true");
+              const summaryPath = process.env.GITHUB_STEP_SUMMARY;
+              if (summaryPath) {
+                fs.appendFileSync(summaryPath, `Registry version \`${name}@${version}\` matches server.json; skipping duplicate publish.\n`, "utf8");
+              }
+              process.exit(0);
+            }
+            console.error(`::error::Registry version ${name}@${version} is already live with different metadata; bump server.json version to publish changes.`);
+            process.exit(1);
+          }
+          console.log("already_published=false");
+          JS
+
       - name: Publish to the MCP Registry
-        if: github.ref == 'refs/heads/main' && steps.endpoint.outputs.ready == 'true'
+        if: github.ref == 'refs/heads/main' && steps.endpoint.outputs.ready == 'true' && steps.version_check.outputs.already_published != 'true'
         run: ./mcp-publisher publish
