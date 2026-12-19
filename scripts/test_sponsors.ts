@@ -58,7 +58,8 @@ test("locked region slugs cover all 6 corridors plus elsewhere", () => {
     "fusion-canyon",
     "genome-basin",
     "aero-plateau",
-    "therma-mesa",
+    "therma-caldera",
+    "helios-mesa",
     "elsewhere",
   ]);
   assert.deepEqual(REGION_SLUGS, expected);
