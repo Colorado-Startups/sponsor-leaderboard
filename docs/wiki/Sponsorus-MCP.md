@@ -15,8 +15,8 @@ flowchart LR
 
 | Spec revision | Handshake method | Transport |
 | --- | --- | --- |
-| `2026-07-28` | `server/discover` | Streamable HTTP (`POST /mcp`) and Stdio |
-| `2025-06-18` (plus `2025-11-25`, `2025-03-26`, `2024-11-05`) | `initialize` | Streamable HTTP (`POST /mcp`) and Stdio |
+| `2026-07-28` | `server/discover` | remote (`POST /mcp`) and Stdio |
+| `2025-06-18` (plus `2025-11-25`, `2025-03-26`, `2024-11-05`) | `initialize` | remote (`POST /mcp`) and Stdio |
 
 ## Read-only tools
 
@@ -33,6 +33,6 @@ flowchart LR
 | Field | Value |
 | --- | --- |
 | Registry name | `io.github.Colorado-Startups/sponsorus` |
-| Remote Streamable HTTP target | `https://coloradostartups.org/mcp/sponsorus` |
+| Remote remote target | `https://coloradostartups.org/mcp/sponsorus` |
 | Auth model | Public read-only (`/.well-known/oauth-protected-resource` advertises public read-only scopes) |
 | Local test command | `node --test mcp/test-stdio.ts` |
