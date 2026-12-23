@@ -55,7 +55,7 @@ flowchart LR
 
 | Mode | Endpoint or command | Protocol support |
 | --- | --- | --- |
-| remote (Worker) | `https://coloradostartups.org/mcp/sponsorus` | Dual-spec `2026-07-28` (`server/discover`) and `2025-06-18` (`initialize`). |
+| Streamable HTTP (Worker) | `https://coloradostartups.org/mcp/sponsorus` | Dual-spec `2026-07-28` (`server/discover`) and `2025-06-18` (`initialize`). |
 | Local Stdio | `node mcp/stdio-server.ts` | Offline read-only JSON-RPC over stdio against `dist/sponsors.json`. |
 
 ## Public resources and verification
