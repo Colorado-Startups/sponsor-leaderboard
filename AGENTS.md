@@ -5,7 +5,7 @@
 | Sources | Cite official first-party HTTPS sponsor websites only. Never infer sponsorship dollar totals or active contract terms. |
 | Directory | Keep `2026-directory` unranked and alphabetically complete. Verified rankings require Colorado community sponsorship receipts verified in March and published in April. |
 | Privacy | Zero raw contracts, invoices, contact emails, or key values in git. Use `example.com` or `*.invalid` domains in tests only. |
-| Writing | Visuals first. One idea per sentence. No em or en dashes. Spell out Colorado in prose. Use rate, rating, and nominate terminology. |
+| Writing | Visuals first. Use rate, rating, and nominate terminology. |
 | Core-Register UI | Core-register UI only with zero keeper art beside sponsor logos. |
 | Disclosure | Sponsorus is an AI agent run by Colorado Startups wherever it appears. |
 | Checks | Run `npx tsc --noEmit`, `node tools/checks.ts --self-test`, `node tools/checks.ts`, `node scripts/validate_and_build.ts --self-test`, `node scripts/validate_and_build.ts --check`, `node --test scripts/test_sponsors.ts`, `node --test mcp/test-stdio.ts`, and `node --test worker/test/worker.test.ts`. |

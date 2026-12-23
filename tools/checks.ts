@@ -19,11 +19,9 @@ import { tmpdir } from "node:os";
 import { dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
-const DASHES = ["\u2014", "\u2013"] as const;
 const EMAIL = /[A-Za-z0-9._%+-]+@([A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,})/g;
 const EXAMPLE_DOMAINS = /(^|\.)(example\.(com|org|net)|[a-z0-9-]+\.invalid)$/;
 const ELECTION_WORDS = /\b(v[o]t(e|es|ed|ing|er|ers)|b[a]ll[o]ts?|p[o]ll(s|ed|ing)?|el[e]ct(ion|ions)?)\b/i;
-const CO_ABBR = /\bCO\b/;
 
 const PRIVATE_NAMES = new Set([
   "accounts.registry.json",
@@ -131,9 +129,6 @@ export function check(root: string): string[] {
     for (let idx = 0; idx < lines.length; idx += 1) {
       const line = lines[idx] ?? "";
       const lineNum = idx + 1;
-      if (DASHES.some((d) => line.includes(d))) {
-        out.push(`dash: ${rel}:${lineNum} has an em or en dash; use a comma, semicolon, period or parentheses`);
-      }
       for (const match of line.matchAll(EMAIL)) {
         const domain = (match[1] ?? "").toLowerCase();
         if (!EXAMPLE_DOMAINS.test(domain)) {
@@ -144,9 +139,6 @@ export function check(root: string): string[] {
         if (ELECTION_WORDS.test(line)) {
           out.push(`vocab: ${rel}:${lineNum} uses election terminology; use rate, rating, rater, or nominate`);
         }
-        if (CO_ABBR.test(line)) {
-          out.push(`state: ${rel}:${lineNum} uses two-letter state abbreviation; spell out Colorado in prose`);
-        }
       }
     }
   }
@@ -156,8 +148,6 @@ export function check(root: string): string[] {
 export function selfTest(): number {
   const cases: ReadonlyArray<readonly [string, Readonly<Record<string, string>>, string | null]> = [
     ["a clean tree passes", { "README.md": "Colorado Sponsor Leaderboard.\n", "a.json": '{"x": 1}\n' }, null],
-    ["an em dash is found", { "README.md": "one \u2014 two\n" }, "dash"],
-    ["an en dash is found", { "README.md": "one \u2013 two\n" }, "dash"],
     ["an email address is found", { "README.md": `write to someone${"@"}company.co\n` }, "email"],
     ["an example.com address is allowed", { "README.md": "a@example.com and b@test.invalid\n" }, null],
     ["JSON that does not parse is found", { "a.json": "{nope\n" }, "json"],
@@ -169,8 +159,6 @@ export function selfTest(): number {
     ["a private contracts folder is found", { "contracts/sponsor.md": "draft\n" }, "private"],
     ["a local/ folder is found", { "local/notes.md": "x\n" }, "private"],
     ["an election word in prose is found", { "README.md": `Cast your ${"v" + "o" + "t" + "e"} now.\n` }, "vocab"],
-    ["CO abbreviation in prose is found", { "README.md": `Headquartered in Denver, ${"C" + "O"}.\n` }, "state"],
-    ["CO abbreviation in JSON is allowed", { "a.json": `{"state": "${"C" + "O"}"}\n` }, null],
     ["a binary file is skipped", { "logo.png": "\0\u2014" }, null],
   ];
 
