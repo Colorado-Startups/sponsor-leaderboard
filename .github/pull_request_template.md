@@ -28,7 +28,7 @@ Card: PVTI_...
 - [ ] No em dashes or en dashes
 - [ ] Colorado is spelled out in prose
 - [ ] Core-Register UI only (zero keeper art beside sponsor logos)
-- [ ] Sponsorus is disclosed as an AI agent run by Colorado Startups wherever it appears
+- [ ] Sponsorus is disclosed as an AI-powered Hero Agent run by Colorado Startups wherever it appears
 
 ## Agent disclosure
 

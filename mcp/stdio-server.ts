@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Sponsorus is an AI agent run by Colorado Startups. Offline, read-only dual-spec MCP over stdio.
+// Sponsorus is an AI-powered Hero Agent run by Colorado Startups. Offline, read-only dual-spec MCP over stdio.
 import { readFileSync } from "node:fs";
 
 import {

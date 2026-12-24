@@ -1,11 +1,11 @@
 # Colorado Sponsor Leaderboard
 
-Sponsorus is an AI agent run by Colorado Startups.
+Sponsorus is a Hero Agent run by Colorado Startups. It is read-only, powered by AI, can make mistakes, and answers only from Colorado Sponsor Leaderboard data ([`Colorado-Startups/brand@v5.10.0`](https://github.com/Colorado-Startups/brand/releases/tag/v5.10.0), Decision 147).
 
 ```mermaid
 flowchart LR
   S["Official sponsor websites"] --> D["Verified Sponsor Directory (A to Z)"]
-  D --> SP["Sponsorus: AI agent run by Colorado Startups"]
+  D --> SP["Sponsorus: AI-powered Hero Agent run by Colorado Startups"]
   SP --> UI["Core-Register UI (Zero keeper art beside sponsor logos)"]
   M["March private D1 receipt intake"] --> P["Paul verifies Past-Year Amount Sponsored ($)"]
   P --> A["Early April verified ranking + 90-day purge"]
@@ -51,7 +51,7 @@ flowchart LR
 
 ## Sponsorus MCP (`io.github.Colorado-Startups/sponsorus`)
 
-**Sponsorus is an AI agent run by Colorado Startups.** Its tools are read-only: `search_sponsors`, `sponsor_profile`, `top_community_sponsors`, `sponsor_impact_karma`, and `sponsor_quadrant_summary`.
+**Sponsorus is a Hero Agent run by Colorado Startups. It is read-only, powered by AI, can make mistakes, and answers only from Colorado Sponsor Leaderboard data.** Its tools are read-only: `search_sponsors`, `sponsor_profile`, `top_community_sponsors`, `sponsor_impact_karma`, and `sponsor_quadrant_summary`.
 
 | Mode | Endpoint or command | Protocol support |
 | --- | --- | --- |

@@ -421,7 +421,9 @@ export function validateTracks(tracks: unknown): TracksDoc {
       tracks.keeper.id === "sponsorus" &&
       tracks.keeper.name === "Sponsorus" &&
       typeof tracks.keeper.disclosure === "string" &&
-      tracks.keeper.disclosure.includes("Sponsorus is an AI agent run by Colorado Startups"),
+      tracks.keeper.disclosure.includes("Sponsorus is a Hero Agent run by Colorado Startups") &&
+      tracks.keeper.disclosure.includes("powered by AI") &&
+      tracks.keeper.disclosure.includes("can make mistakes"),
     "Sponsorus AI disclosure required",
   );
 
