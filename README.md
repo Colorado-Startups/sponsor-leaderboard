@@ -5,7 +5,7 @@ Sponsorus is a Hero Agent run by Colorado Startups. It is read-only, powered by 
 ```mermaid
 flowchart LR
   S["Official sponsor websites"] --> D["Verified Sponsor Directory (A to Z)"]
-  D --> SP["Sponsorus: Hero Agent run by Colorado Startups"]
+  D --> SP["Sponsorus: AI-powered Hero Agent run by Colorado Startups"]
   SP --> UI["Core-Register UI (Zero keeper art beside sponsor logos)"]
   M["March private D1 receipt intake"] --> P["Paul verifies Past-Year Amount Sponsored ($)"]
   P --> A["Early April verified ranking + 90-day purge"]
