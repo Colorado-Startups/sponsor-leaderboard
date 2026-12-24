@@ -23,6 +23,11 @@ test("worker renders Core-Register UI (zero keeper art) and serves JSON bundles"
   assert.match(html, /Sponsorus is an AI agent run by Colorado Startups/);
   assert.match(html, /#001970/);
   assert.ok(!/<img|<svg/i.test(html), "Core-Register UI must include zero keeper art beside sponsor logos");
+  assert.equal((html.match(/id="rate-karma"/g) ?? []).length, 1);
+  assert.ok(html.includes('data-quest-key="karma-sponsors"'));
+  assert.ok(html.includes('data-member-quest-id="karma_sponsors"'));
+  assert.ok(html.includes('data-fast-path="verified-member"'));
+  assert.ok(html.includes("https://coloradostartups.org/sponsor-leaderboard/rate/#rate-karma"));
 
   const sponsorsRes = await app.fetch(new Request("https://sponsorus.example.com/sponsors.json"));
   assert.equal(sponsorsRes.status, 200);
