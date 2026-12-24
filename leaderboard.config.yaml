@@ -20,6 +20,10 @@ karma:
   halfLifeMonths: 24
   minPublicRatings: 5
   visibilityMode: top-public
+  rateAnchor: "#rate-karma"
+  questKey: "karma-sponsors"
+  rateUrl: "https://coloradostartups.org/sponsor-leaderboard/rate/#rate-karma"
+  verifiedSessionFastPath: true
   criteria:
     - id: founder_value
       label: "Direct Founder Value & Perks"

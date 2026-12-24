@@ -28,6 +28,7 @@ flowchart LR
 | Recency Half-Life | `24` months | Exponential time decay (`0.5^(months/24)`) keeps scores current |
 | Public Quorum (`N`) | `5` | Minimum verified ratings required before any tier publishes |
 | Visibility Mode | `top-public` | Top 3 positive tiers publish; `< 2.80` tiers remain member-gated |
+| Rate Anchor & Quest Hook | `#rate-karma` | `karma-sponsors` (`karma_sponsors` in D1) at `https://coloradostartups.org/sponsor-leaderboard/rate/#rate-karma`; verified community members submit in one step without an extra confirmation email |
 
 ### Seven Impact Karma criteria (`sum = 1.00`)
 

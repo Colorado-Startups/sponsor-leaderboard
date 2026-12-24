@@ -33,5 +33,5 @@ flowchart LR
 | Layer | Runtime | Public boundary |
 | --- | --- | --- |
 | Directory & Validator (`scripts/`, `data/`) | Node 24 strict TypeScript | First-party HTTPS URLs only; zero raw contracts or email addresses |
-| Edge Runtime (`worker/`) | Cloudflare Workers + D1 | Core-Register HTML UI, JSON feeds, and Streamable HTTP `/mcp` |
+| Edge Runtime (`worker/`) | Cloudflare Workers + D1 | Core-Register HTML UI, JSON feeds, `#rate-karma` (`karma-sponsors` / `karma_sponsors`) hook, and Streamable HTTP `/mcp` |
 | MCP Bridge (`mcp/`) | Pure TypeScript (`core.ts`, `stdio-server.ts`) | Read-only tools with AI agent disclosure in every response |

@@ -17,7 +17,7 @@ flowchart LR
 | Pillar | Measure | Publication rule |
 | --- | --- | --- |
 | Community Sponsor Dollars (`$`) | Past-year verified USD invested into Colorado startup community programs and events. | March private D1 intake, Paul verifies receipts, early April ranking. Raw contracts and receipts purge ninety days after publication. |
-| Impact Karma | Seven founder and organizer criteria rated from `1` to `5`. | Cloudflare Turnstile and one-click email verification. Bayesian prior `C = 3.0` with `m = 10`, `24`-month decay half-life, `N >= 5` minimum public quorum, and `top-public` visibility. |
+| Impact Karma | Seven founder and organizer criteria rated from `1` to `5`. | Verified community members fast-path (no extra confirmation email); Cloudflare Turnstile and one-click email verification fallback. Bayesian prior `C = 3.0` with `m = 10`, `24`-month decay half-life, `N >= 5` minimum public quorum, and `top-public` visibility. Anchor: `#rate-karma` (`karma-sponsors` / `karma_sponsors`) at `https://coloradostartups.org/sponsor-leaderboard/rate/#rate-karma`. |
 
 ## Core-Register UI standard
 

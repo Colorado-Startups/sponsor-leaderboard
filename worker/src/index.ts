@@ -32,6 +32,11 @@ export interface WorkerEnv {
   readonly REBUILD_WEBHOOK_URL?: string;
 }
 
+export const RATE_KARMA_ANCHOR = "#rate-karma";
+export const KARMA_QUEST_KEY = "karma-sponsors";
+export const MEMBER_QUEST_ID = "karma_sponsors";
+export const CANONICAL_RATE_URL = "https://coloradostartups.org/sponsor-leaderboard/rate/#rate-karma";
+
 const CORS_HEADERS: Readonly<Record<string, string>> = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
@@ -109,6 +114,11 @@ table{width:100%;border-collapse:collapse;background:var(--bg)}td,th{text-align:
   <h2>Open Data &amp; Feeds</h2>
   <p><a class="btn" href="/sponsors.json">sponsors.json</a> <a href="/stats.json">stats.json</a> | <a href="/impact-karma.json">impact-karma.json</a> | <a href="/mcp/sponsorus">/mcp/sponsorus discovery</a></p>
 </div>
+<section id="rate-karma" class="card" data-quest-key="${KARMA_QUEST_KEY}" data-member-quest-id="${MEMBER_QUEST_ID}" data-fast-path="verified-member">
+  <h2>Rate Impact Karma (7 Criteria)</h2>
+  <p>Verified Colorado Startups community members complete the first-rating quest (<code>${KARMA_QUEST_KEY}</code> / <code>${MEMBER_QUEST_ID}</code>) in one step with no extra confirmation email; anonymous raters confirm via Turnstile plus one-click email verification.</p>
+  <p><a class="btn" href="${CANONICAL_RATE_URL}">Rate a Sponsor</a></p>
+</section>
 <div class="card">
   <h2>Regional Coverage</h2>
   <table><thead><tr><th>Region</th><th>Sponsors</th></tr></thead><tbody>${regionRows}</tbody></table>
