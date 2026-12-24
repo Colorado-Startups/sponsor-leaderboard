@@ -131,12 +131,12 @@ test("Sponsorus dual-spec MCP stdio handles 2026-07-28 server/discover, 2025-06-
     assert.ok(disc.result?.supportedVersions?.includes("2026-07-28"));
     assert.ok(disc.result?.supportedVersions?.includes("2025-06-18"));
     assert.equal(disc.result?.serverInfo?.id, "io.github.Colorado-Startups/sponsorus");
-    assert.match(disc.result?.instructions ?? "", /Sponsorus is an AI agent run by Colorado Startups/);
+    assert.match(disc.result?.instructions ?? "", /Sponsorus is a Hero Agent run by Colorado Startups\. It is read-only, powered by AI/);
 
     const init = await srv.request("initialize", { protocolVersion: "2025-06-18" });
     assert.equal(init.result?.protocolVersion, "2025-06-18");
     assert.equal(init.result?.serverInfo?.name, "sponsorus");
-    assert.match(init.result?.serverInfo?.description ?? "", /Sponsorus is an AI agent run by Colorado Startups/);
+    assert.match(init.result?.serverInfo?.description ?? "", /Sponsorus is a Hero Agent run by Colorado Startups\. It is read-only, powered by AI/);
 
     srv.sendNotification("notifications/initialized");
 
@@ -155,7 +155,7 @@ test("Sponsorus dual-spec MCP stdio handles 2026-07-28 server/discover, 2025-06-
       count: number;
       sponsors: Array<{ id: string }>;
     };
-    assert.equal(searchPayload.disclosure, "Sponsorus is an AI agent run by Colorado Startups.");
+    assert.equal(searchPayload.disclosure, "Sponsorus is a Hero Agent run by Colorado Startups. It is read-only, powered by AI, can make mistakes, and answers only from Colorado Sponsor Leaderboard data.");
     assert.equal(searchPayload.core_register_ui, true);
     assert.ok(searchPayload.count >= 4);
 
@@ -192,7 +192,7 @@ test("Sponsorus dual-spec MCP stdio handles 2026-07-28 server/discover, 2025-06-
       core_register_ui: boolean;
       sponsor: { id: string; name: string } | null;
     };
-    assert.equal(profilePayload.disclosure, "Sponsorus is an AI agent run by Colorado Startups.");
+    assert.equal(profilePayload.disclosure, "Sponsorus is a Hero Agent run by Colorado Startups. It is read-only, powered by AI, can make mistakes, and answers only from Colorado Sponsor Leaderboard data.");
     assert.equal(profilePayload.core_register_ui, true);
     assert.equal(profilePayload.sponsor?.id, "boulder-chamber");
 
@@ -221,7 +221,7 @@ test("Sponsorus dual-spec MCP stdio handles 2026-07-28 server/discover, 2025-06-
       core_register_ui: boolean;
       quadrants: Record<string, number>;
     };
-    assert.equal(quadrantPayload.disclosure, "Sponsorus is an AI agent run by Colorado Startups.");
+    assert.equal(quadrantPayload.disclosure, "Sponsorus is a Hero Agent run by Colorado Startups. It is read-only, powered by AI, can make mistakes, and answers only from Colorado Sponsor Leaderboard data.");
     assert.equal(quadrantPayload.edition, "2026-directory");
     assert.equal(quadrantPayload.core_register_ui, true);
     assert.ok((quadrantPayload.quadrants["directory-only"] ?? 0) >= 14);

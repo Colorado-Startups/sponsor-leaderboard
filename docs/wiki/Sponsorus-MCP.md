@@ -1,6 +1,6 @@
 # Sponsorus MCP
 
-**Sponsorus is an AI agent run by Colorado Startups.**
+**Sponsorus is a Hero Agent run by Colorado Startups. It is read-only, powered by AI, can make mistakes, and answers only from Colorado Sponsor Leaderboard data.**
 
 ```mermaid
 flowchart LR

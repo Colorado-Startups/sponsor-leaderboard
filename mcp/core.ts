@@ -1,7 +1,7 @@
 // Pure, dependency-free Sponsorus MCP definitions and read-only tool logic.
 // Zero Node builtins or import.meta.url so Node stdio and Cloudflare Workers share one core.
 
-export const DISCLOSURE = "Sponsorus is an AI agent run by Colorado Startups." as const;
+export const DISCLOSURE = "Sponsorus is a Hero Agent run by Colorado Startups. It is read-only, powered by AI, can make mistakes, and answers only from Colorado Sponsor Leaderboard data." as const;
 
 export const SERVER_ID = "io.github.Colorado-Startups/sponsorus" as const;
 
@@ -96,7 +96,7 @@ export const SERVER_INFO = {
   id: SERVER_ID,
   name: "sponsorus",
   title: "Sponsorus by Colorado Startups",
-  version: "1.0.0",
+  version: "1.0.1",
   description: DISCLOSURE,
 } as const;
 
