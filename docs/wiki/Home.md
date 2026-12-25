@@ -5,7 +5,7 @@ Sponsorus is a Hero Agent run by Colorado Startups. It is read-only, powered by 
 ```mermaid
 flowchart LR
   DIR["🏢 14 Verified Sponsors<br/>(A to Z, First-Party HTTPS)"] --> CFG["⚙️ leaderboard.config.yaml<br/>+ product.lock (Leaderbeard)"]
-  IN["🌱 March Private D1 Intake<br/>Past-Year Amount Sponsored ($)<br/>+ Verified Account & Turnstile Ratings"] -->|"Paul Verifies"| PUB["🏆 April Public Reveal<br/>Verified Ranges + 24m Decay Bayesian"]
+  IN["🌱 March Private D1 Intake<br/>Past-Year Amount Sponsored ($)<br/>+ Verified Account & Turnstile Ratings"] -->|"Maintainer Verifies"| PUB["🏆 April Public Reveal<br/>Verified Ranges + 24m Decay Bayesian"]
   PUB --> PURGE["🧹 90-Day Worker Purge<br/>Raw Contracts Deleted"]
   PUB --> WEB["🌐 coloradostartups.org/sponsor-leaderboard/<br/>Core-Register UI (Zero keeper art beside logos)"]
   PUB --> MCP["🤖 Dual-Spec Sponsorus /mcp<br/>2026-07-28 + 2025-06-18"]

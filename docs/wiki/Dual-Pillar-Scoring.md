@@ -19,7 +19,7 @@ flowchart LR
 | --- | --- |
 | Window | Past year (rolling twelve months) of verified cash and documented program sponsorship dollars into Colorado startup programs and events |
 | Intake month | March via private Cloudflare D1 intake |
-| Reveal month | Early April after Paul verifies qualifying sponsorship receipts |
+| Reveal month | Early April after maintainer verifies qualifying sponsorship receipts |
 | Raw retention | All private contracts, invoices, and intake sheets purge `90` days after publication ([`promote-submissions.md`](https://github.com/Colorado-Startups/website/blob/main/ops/runbooks/promote-submissions.md)) |
 | Git boundary | Zero raw contracts, invoices, or unverified sponsorship totals ever enter this repository |
 

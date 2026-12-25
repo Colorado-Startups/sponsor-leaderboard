@@ -65,7 +65,9 @@ jobs:
           node scripts/generate_wiki.ts
           git add product.lock docs/wiki/Home.md docs/wiki/_Sidebar.md
           git commit -s -m "chore(lock): bump upstream leaderbeard to ${LATEST:0:7}"
-          git push "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "$BRANCH"
+          # shellcheck disable=SC2016
+          helper='!f() { if [ "$1" = get ]; then printf "username=x-access-token\npassword=%s\n" "$GH_TOKEN"; fi; }; f'
+          git -c credential.helper="$helper" push origin "$BRANCH"
           gh pr create --draft --title "chore(lock): bump upstream leaderbeard to ${LATEST:0:7}" --body "Updates \`product.lock\` to \`Colorado-Startups/leaderbeard@${LATEST}\` and regenerates \`docs/wiki/\`."
         env:
           LATEST: ${{ steps.check.outputs.latest }}
