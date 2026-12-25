@@ -464,8 +464,8 @@ export function validateTracks(tracks: unknown): TracksDoc {
       karma.bayesian.prior_mean === 3 &&
       Array.isArray(karma.verification) &&
       karma.verification.length === 2 &&
-      karma.verification[0] === "Cloudflare Turnstile" &&
-      karma.verification[1] === "One-click email verification",
+      karma.verification[0] === "Verified Colorado Startups account" &&
+      karma.verification[1] === "Cloudflare Turnstile",
     "Impact Karma policy changed",
   );
 
