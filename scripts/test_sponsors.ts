@@ -6,6 +6,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
 
+import { writeOrCheckWiki } from "./generate_wiki.ts";
 import {
   AGGREGATORS,
   bayesianScore,
@@ -394,6 +395,71 @@ test("optional additive geo fields (address, lat, lon, geo_source) parse and val
     const offDomain = clone(loaded);
     offDomain.geo_source = "https://other-sponsor.invalid/contact/";
     assert.throws(() => validateSponsor(offDomain, "example-sponsor.yaml"), /geo_source must be an official sponsor or public record/);
+  } finally {
+    rmSync(folder, { recursive: true, force: true });
+  }
+});
+
+test("wiki files exist, stay synced with generator, and carry Sponsorus disclosure", () => {
+  assert.deepEqual(writeOrCheckWiki(ROOT, true), []);
+
+  const lock = JSON.parse(readFileSync(join(ROOT, "product.lock"), "utf8")) as { commit: string };
+  const shortCommit = lock.commit.slice(0, 7);
+  const disclosure =
+    "Sponsorus is a Hero Agent run by Colorado Startups. It is read-only, powered by AI, can make mistakes, and answers only from Colorado Sponsor Leaderboard data.";
+
+  for (const name of ["Home.md", "_Sidebar.md", "Dual-Pillar-Scoring.md", "Sponsorus-MCP.md"]) {
+    const filePath = join(ROOT, "docs", "wiki", name);
+    assert.doesNotThrow(() => readFileSync(filePath, "utf8"), `missing wiki file: ${name}`);
+    const content = readFileSync(filePath, "utf8");
+    if (name !== "_Sidebar.md") {
+      assert.ok(content.includes(disclosure), name);
+    }
+    assert.ok(!/3-year|3-yr/i.test(content), `stale 3-year wording in ${name}`);
+    assert.ok(!/[\u2013\u2014]/.test(content), `em or en dash in ${name}`);
+  }
+
+  const home = readFileSync(join(ROOT, "docs", "wiki", "Home.md"), "utf8");
+  assert.ok(home.includes("14"));
+  assert.ok(home.includes(shortCommit));
+  assert.ok(home.includes("#rate-karma"));
+
+  const scoring = readFileSync(join(ROOT, "docs", "wiki", "Dual-Pillar-Scoring.md"), "utf8");
+  assert.ok(scoring.includes("World Impact, Goodwill & Grassroots Benefit"));
+  assert.ok(scoring.includes("#rate-karma"));
+});
+
+test("wiki generator is deterministic and detects missing or stale files", () => {
+  const folder = mkdtempSync(join(tmpdir(), "sponsor-wiki-"));
+  try {
+    cpSync(join(ROOT, "dist"), join(folder, "dist"), { recursive: true });
+    cpSync(join(ROOT, "data", "impact-karma"), join(folder, "data", "impact-karma"), { recursive: true });
+    cpSync(join(ROOT, "product.lock"), join(folder, "product.lock"));
+
+    const missing = writeOrCheckWiki(folder, true);
+    assert.equal(missing.length, 2);
+    assert.ok(missing[0]?.includes("docs/wiki/Home.md: missing"));
+    assert.ok(missing[1]?.includes("docs/wiki/_Sidebar.md: missing"));
+
+    assert.deepEqual(writeOrCheckWiki(folder, false), []);
+    const firstHome = readFileSync(join(folder, "docs", "wiki", "Home.md"), "utf8");
+    const firstSidebar = readFileSync(join(folder, "docs", "wiki", "_Sidebar.md"), "utf8");
+
+    assert.deepEqual(writeOrCheckWiki(folder, false), []);
+    assert.equal(readFileSync(join(folder, "docs", "wiki", "Home.md"), "utf8"), firstHome);
+    assert.equal(readFileSync(join(folder, "docs", "wiki", "_Sidebar.md"), "utf8"), firstSidebar);
+    assert.deepEqual(writeOrCheckWiki(folder, true), []);
+
+    writeFileSync(join(folder, "docs", "wiki", "Home.md"), `${firstHome}drift\n`, "utf8");
+    const staleHome = writeOrCheckWiki(folder, true);
+    assert.equal(staleHome.length, 1);
+    assert.ok(staleHome[0]?.includes("docs/wiki/Home.md: stale"));
+
+    writeFileSync(join(folder, "docs", "wiki", "Home.md"), firstHome, "utf8");
+    writeFileSync(join(folder, "docs", "wiki", "_Sidebar.md"), `${firstSidebar}drift\n`, "utf8");
+    const staleSidebar = writeOrCheckWiki(folder, true);
+    assert.equal(staleSidebar.length, 1);
+    assert.ok(staleSidebar[0]?.includes("docs/wiki/_Sidebar.md: stale"));
   } finally {
     rmSync(folder, { recursive: true, force: true });
   }

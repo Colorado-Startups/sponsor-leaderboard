@@ -18,6 +18,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
       - name: Check latest Colorado-Startups/leaderbeard main commit
         id: check
@@ -40,6 +42,12 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
 
+      - name: Set up Node.js
+        if: steps.check.outputs.changed == 'true'
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "24"
+
       - name: Update product.lock and open draft PR
         if: steps.check.outputs.changed == 'true'
         run: |
@@ -54,10 +62,13 @@ jobs:
             lock.updatedAt = new Date().toISOString();
             fs.writeFileSync("product.lock", JSON.stringify(lock, null, 2) + "\n");
           '
-          git add product.lock
+          node scripts/generate_wiki.ts
+          git add product.lock docs/wiki/Home.md docs/wiki/_Sidebar.md
           git commit -s -m "chore(lock): bump upstream leaderbeard to ${LATEST:0:7}"
-          git push origin "$BRANCH"
-          gh pr create --draft --title "chore(lock): bump upstream leaderbeard to ${LATEST:0:7}" --body "Updates \`product.lock\` to \`Colorado-Startups/leaderbeard@${LATEST}\`."
+          # shellcheck disable=SC2016
+          helper='!f() { if [ "$1" = get ]; then printf "username=x-access-token\npassword=%s\n" "$GH_TOKEN"; fi; }; f'
+          git -c credential.helper="$helper" push origin "$BRANCH"
+          gh pr create --draft --title "chore(lock): bump upstream leaderbeard to ${LATEST:0:7}" --body "Updates \`product.lock\` to \`Colorado-Startups/leaderbeard@${LATEST}\` and regenerates \`docs/wiki/\`."
         env:
           LATEST: ${{ steps.check.outputs.latest }}
           GH_TOKEN: ${{ github.token }}

@@ -1,25 +1,29 @@
-# Dual-Pillar Scoring
+# 📊 Dual-Pillar Scoring
 
 Sponsorus is a Hero Agent run by Colorado Startups. It is read-only, powered by AI, can make mistakes, and answers only from Colorado Sponsor Leaderboard data.
 
 ```mermaid
 flowchart LR
-  L1["Layer 1: Verified Sponsor Directory (A to Z)"] --> Q["2D Dollars x Impact Karma Quadrant"]
-  L2["Layer 2: Past-Year Amount Sponsored ($) (March -> April, 90d purge)"] --> Q
-  L3["Layer 3: Impact Karma (m=10, C=3.0, 24m decay, N>=5 top-public)"] --> Q
+  L1["Layer 1: Verified Sponsor Directory (A to Z, unranked)"] --> Q["2D Dollars x Impact Karma Standings"]
+  L2["Layer 2: Past-Year Verified Amount Sponsored ($) (March -> April, 90d purge)"] --> Q
+  L3["Layer 3: Impact Karma (7 criteria, C=3.0, m=10, 24m decay, N>=5 top-public)"] --> Q
+  classDef blue fill:#DBEAFE,stroke:#2563EB,color:#1E3A8A
+  classDef green fill:#DCFCE7,stroke:#16A34A,color:#14532D
+  class L1,L2,L3 blue
+  class Q green
 ```
 
-## Pillar 1: Past-Year Verified Amount Sponsored (`$`)
+## 💰 Pillar 1: Past-Year Verified Amount Sponsored (`$`)
 
 | Rule | Policy |
 | --- | --- |
-| Window | Past year (rolling twelve months) of verified cash and in-kind community sponsorship into Colorado startup programs and events |
+| Window | Past year (rolling twelve months) of verified cash and documented program sponsorship dollars into Colorado startup programs and events |
 | Intake month | March via private Cloudflare D1 intake |
-| Reveal month | Early April after Paul verifies qualifying sponsorship receipts |
-| Raw contract purge | All private contracts, invoices, and intake sheets purge `90` days after publication |
+| Reveal month | Early April after maintainer verifies qualifying sponsorship receipts |
+| Raw retention | All private contracts, invoices, and intake sheets purge `90` days after publication ([`promote-submissions.md`](https://github.com/Colorado-Startups/website/blob/main/ops/runbooks/promote-submissions.md)) |
 | Git boundary | Zero raw contracts, invoices, or unverified sponsorship totals ever enter this repository |
 
-## Pillar 2: Impact Karma (7 Criteria)
+## ⭐ Pillar 2: Impact Karma (7 Criteria)
 
 | Parameter | Value | Purpose |
 | --- | ---: | --- |
@@ -27,10 +31,11 @@ flowchart LR
 | Shrinkage Weight (`m`) | `10` | Dampens small sample spikes |
 | Recency Half-Life | `24` months | Exponential time decay (`0.5^(months/24)`) keeps scores current |
 | Public Quorum (`N`) | `5` | Minimum verified ratings required before any tier publishes |
-| Visibility Mode | `top-public` | Top 3 positive tiers publish; `< 2.80` tiers remain member-gated |
+| Visibility Mode | `top-public` | Top `3` positive tiers publish; `< 2.80` tiers stay member-gated on Guildalf |
+| Verification | `Account + Turnstile` | Verified Colorado Startups account plus Cloudflare Turnstile |
 | Rate Anchor & Quest Hook | `#rate-karma` | `karma-sponsors` (`karma_sponsors` in D1) at `https://coloradostartups.org/sponsor-leaderboard/rate/#rate-karma`; verified Colorado Startups account required (one active rating per sponsor per account, updatable anytime) |
 
-### Seven Impact Karma criteria (`sum = 1.00`)
+### Seven Impact Karma Criteria (`sum = 1.00`)
 
 | Criterion ID | Label | Weight |
 | --- | --- | ---: |
@@ -42,7 +47,7 @@ flowchart LR
 | `regional_reach` | Inclusivity Across Colorado Regions | `0.10` |
 | `reliability` | Follow-Through & Reliability | `0.10` |
 
-### Five Karma tiers
+### Five Karma Tiers
 
 | Tier ID | Label | Score range | Public in `top-public` |
 | --- | --- | --- | --- |
