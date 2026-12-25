@@ -28,6 +28,11 @@ test("worker renders Core-Register UI (zero keeper art) and serves JSON bundles"
   assert.ok(html.includes('data-member-quest-id="karma_sponsors"'));
   assert.ok(html.includes('data-fast-path="verified-member"'));
   assert.ok(html.includes("https://coloradostartups.org/sponsor-leaderboard/rate/#rate-karma"));
+  assert.ok(html.includes("verified Colorado Startups account"));
+  assert.ok(html.includes("one rating per sponsor"));
+  assert.ok(html.includes("update it anytime"));
+  assert.equal(html.includes("anonymous raters confirm"), false);
+  assert.equal(html.includes("Turnstile"), false);
 
   const sponsorsRes = await app.fetch(new Request("https://sponsorus.example.com/sponsors.json"));
   assert.equal(sponsorsRes.status, 200);

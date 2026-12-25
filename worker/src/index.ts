@@ -116,7 +116,7 @@ table{width:100%;border-collapse:collapse;background:var(--bg)}td,th{text-align:
 </div>
 <section id="rate-karma" class="card" data-quest-key="${KARMA_QUEST_KEY}" data-member-quest-id="${MEMBER_QUEST_ID}" data-fast-path="verified-member">
   <h2>Rate Impact Karma (7 Criteria)</h2>
-  <p>Verified Colorado Startups community members complete the first-rating quest (<code>${KARMA_QUEST_KEY}</code> / <code>${MEMBER_QUEST_ID}</code>) in one step with no extra confirmation email; anonymous raters confirm via Turnstile plus one-click email verification.</p>
+  <p>Rating requires a verified Colorado Startups account. Each account holds one rating per sponsor and can update it anytime on <a href="${CANONICAL_RATE_URL}">coloradostartups.org/sponsor-leaderboard/rate/#rate-karma</a>. Your first rating completes the quest (<code>${KARMA_QUEST_KEY}</code> / <code>${MEMBER_QUEST_ID}</code>).</p>
   <p><a class="btn" href="${CANONICAL_RATE_URL}">Rate a Sponsor</a></p>
 </section>
 <div class="card">
