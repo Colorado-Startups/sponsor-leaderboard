@@ -20,7 +20,7 @@
       "sources": [
         "https://accountingprose.com/"
       ],
-      "address": "1624 Market St, Ste 226, PMB 32789, Denver, Colorado 80202",
+      "address": "1580 N. Logan St, Ste 660 PMB 32789, Denver, Colorado 80203",
       "geo_source": "https://accountingprose.com/terms-of-service"
     },
     {
@@ -500,8 +500,8 @@
       "sources": [
         "https://www.zayo.com/"
       ],
-      "address": "1805 29th Street, Suite 2050, Boulder, Colorado 80301",
-      "geo_source": "https://www.zayo.com/contact/"
+      "address": "1821 30th Street, Unit A, Boulder, Colorado 80301",
+      "geo_source": "https://www.zayo.com/about/investors/"
     }
   ]
 }
