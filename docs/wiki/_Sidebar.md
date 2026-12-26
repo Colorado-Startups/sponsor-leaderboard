@@ -1,6 +1,6 @@
 # 🏅 Sponsor Leaderboard (`Sponsorus`)
 
-14 organizations across 7 sponsor types (`2026-directory`, unranked).
+27 organizations across 7 sponsor types (`2026-directory`, unranked).
 
 ## 🧭 Navigate
 - [🏠 Home](Home)

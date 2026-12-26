@@ -6,6 +6,41 @@
   "disclosure": "Sponsorus is a Hero Agent run by Colorado Startups. It is read-only, powered by AI, can make mistakes, and answers only from Colorado Sponsor Leaderboard data.",
   "sponsors": [
     {
+      "id": "accountingprose",
+      "name": "Accountingprose",
+      "website": "https://accountingprose.com/",
+      "hq_city": "Denver",
+      "region": "photon-mountain",
+      "sponsor_type": "accounting-firm",
+      "support_types": [
+        "founder-perks",
+        "ecosystem-ops"
+      ],
+      "description": "Denver outsourced accounting and bookkeeping firm serving growing Colorado startups and small businesses.",
+      "sources": [
+        "https://accountingprose.com/"
+      ],
+      "address": "1580 N. Logan St, Ste 660 PMB 32789, Denver, Colorado 80203",
+      "geo_source": "https://accountingprose.com/terms-of-service"
+    },
+    {
+      "id": "anzen-legal-group",
+      "name": "Anzen Legal Group",
+      "website": "https://anzenlegal.com/",
+      "hq_city": "Fort Collins",
+      "region": "fusion-canyon",
+      "sponsor_type": "legal-firm",
+      "support_types": [
+        "mentorship",
+        "ecosystem-ops"
+      ],
+      "description": "Fort Collins intellectual property and business law firm advising Colorado founders and technology companies.",
+      "sources": [
+        "https://anzenlegal.com/",
+        "https://anzenlegal.com/contact/"
+      ]
+    },
+    {
       "id": "arrow",
       "name": "Arrow Electronics",
       "website": "https://www.arrow.com/",
@@ -44,6 +79,22 @@
       "lat": 39.674847,
       "lon": -104.842322,
       "geo_source": "https://auroraedc.com/"
+    },
+    {
+      "id": "bank-of-colorado",
+      "name": "Bank of Colorado",
+      "website": "https://www.bankofcolorado.com/",
+      "hq_city": "Fort Collins",
+      "region": "fusion-canyon",
+      "sponsor_type": "corporate-partner",
+      "support_types": [
+        "event-backing",
+        "ecosystem-ops"
+      ],
+      "description": "Colorado community bank headquartered in Fort Collins serving regional founders and local businesses statewide.",
+      "sources": [
+        "https://www.bankofcolorado.com/"
+      ]
     },
     {
       "id": "boulder-chamber",
@@ -141,6 +192,22 @@
       "lat": 40.530791,
       "lon": -105.04059,
       "geo_source": "https://patentlegal.com/contact-us/"
+    },
+    {
+      "id": "cohere-coworking",
+      "name": "Cohere Coworking",
+      "website": "https://coherecommunity.com/",
+      "hq_city": "Fort Collins",
+      "region": "fusion-canyon",
+      "sponsor_type": "service-provider",
+      "support_types": [
+        "venue-hosting",
+        "event-backing"
+      ],
+      "description": "Fort Collins independent coworking community offering shared workspace and gathering space for founders.",
+      "sources": [
+        "https://coherecommunity.com/"
+      ]
     },
     {
       "id": "colorado-bioscience-association",
@@ -263,6 +330,58 @@
       "geo_source": "https://www.uschamber.com/co/colorado/durango/durango-chamber-of-commerce-2"
     },
     {
+      "id": "enterprise-coworking",
+      "name": "Enterprise Coworking",
+      "website": "https://enterprisecoworking.com/",
+      "hq_city": "Denver",
+      "region": "photon-mountain",
+      "sponsor_type": "service-provider",
+      "support_types": [
+        "venue-hosting",
+        "event-backing"
+      ],
+      "description": "Denver coworking and office workspace provider hosting startup teams and ecosystem events across the metro area.",
+      "sources": [
+        "https://enterprisecoworking.com/"
+      ],
+      "address": "3000 Lawrence Street, Denver, Colorado 80205",
+      "geo_source": "https://enterprisecoworking.com/locations/"
+    },
+    {
+      "id": "epicentral-coworking",
+      "name": "Epicentral Coworking",
+      "website": "https://epicentral.org/",
+      "hq_city": "Colorado Springs",
+      "region": "space-peak",
+      "sponsor_type": "service-provider",
+      "support_types": [
+        "venue-hosting",
+        "event-backing"
+      ],
+      "description": "Colorado Springs coworking community hosting entrepreneurs, builders, and regional startup gatherings downtown.",
+      "sources": [
+        "https://epicentral.org/"
+      ]
+    },
+    {
+      "id": "fast-enterprises",
+      "name": "Fast Enterprises",
+      "website": "https://www.fastenterprises.com/",
+      "hq_city": "Centennial",
+      "region": "aero-plateau",
+      "sponsor_type": "corporate-partner",
+      "support_types": [
+        "event-backing",
+        "ecosystem-ops"
+      ],
+      "description": "Centennial software company delivering government modernization platforms and anchoring engineering talent in Colorado.",
+      "sources": [
+        "https://www.fastenterprises.com/"
+      ],
+      "address": "7229 South Alton Way, Centennial, Colorado 80112",
+      "geo_source": "https://www.fastenterprises.com/contact/"
+    },
+    {
       "id": "fort-collins-area-chamber",
       "name": "Fort Collins Area Chamber of Commerce",
       "website": "https://fortcollinschamber.com/",
@@ -281,6 +400,108 @@
       "lat": 40.585246,
       "lon": -105.082579,
       "geo_source": "https://fortcollinschamber.com/"
+    },
+    {
+      "id": "ko-law-firm",
+      "name": "KO Law Firm",
+      "website": "https://kofirm.com/",
+      "hq_city": "Denver",
+      "region": "photon-mountain",
+      "sponsor_type": "legal-firm",
+      "support_types": [
+        "mentorship",
+        "event-backing"
+      ],
+      "description": "Colorado corporate and technology law firm with offices in Denver and Boulder advising startups and investors.",
+      "sources": [
+        "https://kofirm.com/"
+      ]
+    },
+    {
+      "id": "odell-and-company",
+      "name": "O'Dell & Company",
+      "website": "https://odellandco.com/",
+      "hq_city": "Fort Collins",
+      "region": "fusion-canyon",
+      "sponsor_type": "accounting-firm",
+      "support_types": [
+        "ecosystem-ops",
+        "mentorship"
+      ],
+      "description": "Fort Collins certified public accounting and advisory firm supporting Colorado businesses with tax and finance.",
+      "sources": [
+        "https://odellandco.com/"
+      ],
+      "address": "4025 Automation Way Suite E-2, Fort Collins, Colorado 80525",
+      "geo_source": "https://odellandco.com/contact/"
+    },
+    {
+      "id": "partner-colorado-credit-union",
+      "name": "Partner Colorado Credit Union",
+      "website": "https://www.partnercoloradocu.org/",
+      "hq_city": "Arvada",
+      "region": "photon-mountain",
+      "sponsor_type": "corporate-partner",
+      "support_types": [
+        "event-backing",
+        "ecosystem-ops"
+      ],
+      "description": "Arvada headquartered credit union supporting Colorado communities, small businesses, and regional financial literacy.",
+      "sources": [
+        "https://www.partnercoloradocu.org/"
+      ]
+    },
+    {
+      "id": "shift-workspaces",
+      "name": "Shift Workspaces",
+      "website": "https://shiftworkspaces.com/",
+      "hq_city": "Denver",
+      "region": "photon-mountain",
+      "sponsor_type": "service-provider",
+      "support_types": [
+        "venue-hosting",
+        "event-backing"
+      ],
+      "description": "Denver workspace operator running coworking offices and event venues across the central metro community.",
+      "sources": [
+        "https://shiftworkspaces.com/"
+      ],
+      "address": "1001 Bannock Street, Denver, Colorado 80204",
+      "geo_source": "https://shiftworkspaces.com/locations/bannock/"
+    },
+    {
+      "id": "vectra-bank-colorado",
+      "name": "Vectra Bank Colorado",
+      "website": "https://www.vectrabank.com/",
+      "hq_city": "Denver",
+      "region": "photon-mountain",
+      "sponsor_type": "corporate-partner",
+      "support_types": [
+        "event-backing",
+        "ecosystem-ops"
+      ],
+      "description": "Denver headquartered commercial bank supporting Colorado entrepreneurs, growing enterprises, and community programs.",
+      "sources": [
+        "https://www.vectrabank.com/"
+      ]
+    },
+    {
+      "id": "zayo",
+      "name": "Zayo",
+      "website": "https://www.zayo.com/",
+      "hq_city": "Boulder",
+      "region": "photon-mountain",
+      "sponsor_type": "corporate-partner",
+      "support_types": [
+        "event-backing",
+        "ecosystem-ops"
+      ],
+      "description": "Boulder headquartered fiber network and connectivity provider anchoring communications infrastructure across Colorado.",
+      "sources": [
+        "https://www.zayo.com/"
+      ],
+      "address": "1821 30th Street, Unit A, Boulder, Colorado 80301",
+      "geo_source": "https://www.zayo.com/about/investors/"
     }
   ]
 }

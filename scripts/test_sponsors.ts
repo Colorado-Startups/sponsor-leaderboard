@@ -420,7 +420,7 @@ test("wiki files exist, stay synced with generator, and carry Sponsorus disclosu
   }
 
   const home = readFileSync(join(ROOT, "docs", "wiki", "Home.md"), "utf8");
-  assert.ok(home.includes("14"));
+  assert.ok(home.includes("27"));
   assert.ok(home.includes(shortCommit));
   assert.ok(home.includes("#rate-karma"));
 

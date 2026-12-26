@@ -4,7 +4,7 @@ Sponsorus is a Hero Agent run by Colorado Startups. It is read-only, powered by 
 
 ```mermaid
 flowchart LR
-  DIR["🏢 14 Verified Sponsors<br/>(A to Z, First-Party HTTPS)"] --> CFG["⚙️ leaderboard.config.yaml<br/>+ product.lock (Leaderbeard)"]
+  DIR["🏢 27 Verified Sponsors<br/>(A to Z, First-Party HTTPS)"] --> CFG["⚙️ leaderboard.config.yaml<br/>+ product.lock (Leaderbeard)"]
   IN["🌱 March Private D1 Intake<br/>Past-Year Amount Sponsored ($)<br/>+ Verified Account & Turnstile Ratings"] -->|"Maintainer Verifies"| PUB["🏆 April Public Reveal<br/>Verified Ranges + 24m Decay Bayesian"]
   PUB --> PURGE["🧹 90-Day Worker Purge<br/>Raw Contracts Deleted"]
   PUB --> WEB["🌐 coloradostartups.org/sponsor-leaderboard/<br/>Core-Register UI (Zero keeper art beside logos)"]
@@ -30,11 +30,11 @@ flowchart LR
 | Metric | Value |
 | --- | --- |
 | Current edition | `2026-directory` (unranked `honorees`, A to Z) |
-| Verified sponsor organizations | 14 |
-| First-party official sources | 14 |
-| Street-pinned coordinates | 13 / 14 |
+| Verified sponsor organizations | 27 |
+| First-party official sources | 28 |
+| Street-pinned coordinates | 13 / 27 |
 | Sponsor types | 7 |
-| Distinct Colorado headquarters | 8 |
+| Distinct Colorado headquarters | 9 |
 | Impact Karma | `collecting` (0 entries, quorum `N >= 5`, `top-public`) |
 | Next verified reveal | Early April verified edition ranking organizations by past-year verified Colorado community sponsorship dollars (`$`). |
 | Upstream engine pin | `Colorado-Startups/leaderbeard@76d0bff` |
@@ -43,11 +43,11 @@ flowchart LR
 
 | Region | Organizations |
 | --- | ---: |
-| `photon-mountain` | 5 |
-| `space-peak` | 1 |
-| `fusion-canyon` | 2 |
+| `photon-mountain` | 12 |
+| `space-peak` | 2 |
+| `fusion-canyon` | 6 |
 | `genome-basin` | 3 |
-| `aero-plateau` | 2 |
+| `aero-plateau` | 3 |
 | `therma-caldera` | 1 |
 | `helios-mesa` | 0 |
 | `elsewhere` | 0 |
@@ -56,25 +56,27 @@ flowchart LR
 
 | Sponsor Type | Organizations |
 | --- | ---: |
+| `corporate-partner` | 6 |
+| `service-provider` | 6 |
 | `economic-development` | 5 |
+| `accounting-firm` | 3 |
+| `legal-firm` | 3 |
 | `civic-nonprofit` | 2 |
 | `industry-association` | 2 |
-| `service-provider` | 2 |
-| `accounting-firm` | 1 |
-| `corporate-partner` | 1 |
-| `legal-firm` | 1 |
 | `cloud-platform` | 0 |
 
 ## 🏙️ Headquarters
 
-Cities with 2 or more listed organizations across 8 distinct headquarters.
+Cities with 2 or more listed organizations across 9 distinct headquarters.
 
 | City | Organizations |
 | --- | ---: |
-| Denver | 4 |
+| Denver | 9 |
+| Fort Collins | 6 |
+| Centennial | 3 |
 | Aurora | 2 |
-| Centennial | 2 |
-| Fort Collins | 2 |
+| Boulder | 2 |
+| Colorado Springs | 2 |
 
 ## 🏗️ Architecture & Guards
 
