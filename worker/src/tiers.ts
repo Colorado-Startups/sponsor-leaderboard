@@ -11,6 +11,7 @@ export type VisibilityMode = "top-public" | "full-public";
 export interface KarmaTier {
   readonly id: string;
   readonly label: string;
+  readonly mascot: "titan" | "dwarf" | "gnome" | "gremlin" | "goblin";
   readonly min: number;
   readonly max: number;
   readonly tone: "positive" | "neutral" | "caution";
@@ -18,11 +19,11 @@ export interface KarmaTier {
 }
 
 export const KARMA_TIERS: readonly KarmaTier[] = [
-  { id: "peak-backer", label: "Peak Patron", min: 4.3, max: 5.0, tone: "positive", publicDefault: true },
-  { id: "basecamp-ally", label: "Basecamp Patron", min: 3.6, max: 4.29, tone: "positive", publicDefault: true },
-  { id: "trail-partner", label: "Trail Sponsor", min: 2.8, max: 3.59, tone: "neutral", publicDefault: true },
-  { id: "rocky-path", label: "Banner Dropper", min: 2.0, max: 2.79, tone: "caution", publicDefault: false },
-  { id: "greedy-goblin", label: "Spam Goblin", min: 1.0, max: 1.99, tone: "caution", publicDefault: false },
+  { id: "peak-backer", label: "Patron Titan", mascot: "titan", min: 4.3, max: 5.0, tone: "positive", publicDefault: true },
+  { id: "basecamp-ally", label: "Perks Dwarf", mascot: "dwarf", min: 3.6, max: 4.29, tone: "positive", publicDefault: true },
+  { id: "trail-partner", label: "Event Gnome", mascot: "gnome", min: 2.8, max: 3.59, tone: "neutral", publicDefault: true },
+  { id: "rocky-path", label: "Banner Gremlin", mascot: "gremlin", min: 2.0, max: 2.79, tone: "caution", publicDefault: false },
+  { id: "greedy-goblin", label: "Spam Goblin", mascot: "goblin", min: 1.0, max: 1.99, tone: "caution", publicDefault: false },
 ];
 
 export const RATING_TIERS = KARMA_TIERS;
