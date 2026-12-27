@@ -37,22 +37,22 @@ flowchart LR
 
 ### Seven Impact Karma Criteria (`sum = 1.00`)
 
-| Criterion ID | Label | Weight |
-| --- | --- | ---: |
-| `founder_value` | Direct Founder Value & Perks | `0.20` |
-| `program_backing` | Year-Round Event & Program Backing | `0.20` |
-| `low_pitch_respect` | Zero-Spam & Low-Pitch Respect | `0.15` |
-| `grassroots_commitment` | World Impact, Goodwill & Grassroots Benefit | `0.15` |
-| `mentor_access` | Access to Mentors & Resources | `0.10` |
-| `regional_reach` | Inclusivity Across Colorado Regions | `0.10` |
-| `reliability` | Follow-Through & Reliability | `0.10` |
+| Criterion ID | Label | 1 to 5 Scale | Weight |
+| --- | --- | --- | ---: |
+| `founder_value` | Real Founder Perks | 1: Swag nobody wants · 5: Meaningful credits, cash, or space | `0.20` |
+| `program_backing` | Year-Round Backing | 1: One banner drop · 5: Shows up all year long | `0.20` |
+| `low_pitch_respect` | Zero-Spam Respect | 1: Cold-pitch ambush · 5: Supports the room, never spams | `0.15` |
+| `grassroots_commitment` | Grassroots Heart | 1: Logo-only PR play · 5: Genuinely backs local builders | `0.15` |
+| `mentor_access` | Beyond-the-Check Access | 1: Check only · 5: Brings experts and warm intros | `0.10` |
+| `regional_reach` | Statewide Love | 1: One zip code only · 5: Reaches across Colorado regions | `0.10` |
+| `reliability` | Keeps Promises | 1: Chasing invoices · 5: Delivers on time, every time | `0.10` |
 
 ### Five Karma Tiers
 
 | Tier ID | Label | Score range | Public in `top-public` |
 | --- | --- | --- | --- |
-| `peak-backer` | Peak Backer | `4.30` to `5.00` | Yes |
-| `basecamp-ally` | Basecamp Ally | `3.60` to `4.29` | Yes |
-| `trail-partner` | Trail Partner | `2.80` to `3.59` | Yes |
-| `rocky-path` | Rocky Path | `2.00` to `2.79` | No (member-gated) |
-| `greedy-goblin` | Greedy Goblin | `1.00` to `1.99` | No (member-gated) |
+| `peak-backer` | Peak Patron | `4.30` to `5.00` | Yes |
+| `basecamp-ally` | Basecamp Patron | `3.60` to `4.29` | Yes |
+| `trail-partner` | Trail Sponsor | `2.80` to `3.59` | Yes |
+| `rocky-path` | Banner Dropper | `2.00` to `2.79` | No (member-gated) |
+| `greedy-goblin` | Spam Goblin | `1.00` to `1.99` | No (member-gated) |

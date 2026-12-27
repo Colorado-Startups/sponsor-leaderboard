@@ -43,44 +43,58 @@
       "criteria": [
         {
           "id": "founder_value",
-          "title": "Direct Founder Value & Perks",
-          "weight": 0.2
+          "title": "Real Founder Perks",
+          "weight": 0.2,
+          "low_anchor": "Swag nobody wants",
+          "high_anchor": "Meaningful credits, cash, or space"
         },
         {
           "id": "program_backing",
-          "title": "Year-Round Event & Program Backing",
-          "weight": 0.2
+          "title": "Year-Round Backing",
+          "weight": 0.2,
+          "low_anchor": "One banner drop",
+          "high_anchor": "Shows up all year long"
         },
         {
           "id": "low_pitch_respect",
-          "title": "Zero-Spam & Low-Pitch Respect",
-          "weight": 0.15
+          "title": "Zero-Spam Respect",
+          "weight": 0.15,
+          "low_anchor": "Cold-pitch ambush",
+          "high_anchor": "Supports the room, never spams"
         },
         {
           "id": "grassroots_commitment",
-          "title": "World Impact, Goodwill & Grassroots Benefit",
-          "weight": 0.15
+          "title": "Grassroots Heart",
+          "weight": 0.15,
+          "low_anchor": "Logo-only PR play",
+          "high_anchor": "Genuinely backs local builders"
         },
         {
           "id": "mentor_access",
-          "title": "Access to Mentors & Resources",
-          "weight": 0.1
+          "title": "Beyond-the-Check Access",
+          "weight": 0.1,
+          "low_anchor": "Check only",
+          "high_anchor": "Brings experts and warm intros"
         },
         {
           "id": "regional_reach",
-          "title": "Inclusivity Across Colorado Regions",
-          "weight": 0.1
+          "title": "Statewide Love",
+          "weight": 0.1,
+          "low_anchor": "One zip code only",
+          "high_anchor": "Reaches across Colorado regions"
         },
         {
           "id": "reliability",
-          "title": "Follow-Through & Reliability",
-          "weight": 0.1
+          "title": "Keeps Promises",
+          "weight": 0.1,
+          "low_anchor": "Chasing invoices",
+          "high_anchor": "Delivers on time, every time"
         }
       ],
       "tiers": [
         {
           "id": "peak-backer",
-          "label": "Peak Backer",
+          "label": "Peak Patron",
           "min": 4.3,
           "max": 5.0,
           "tone": "positive",
@@ -88,7 +102,7 @@
         },
         {
           "id": "basecamp-ally",
-          "label": "Basecamp Ally",
+          "label": "Basecamp Patron",
           "min": 3.6,
           "max": 4.29,
           "tone": "positive",
@@ -96,7 +110,7 @@
         },
         {
           "id": "trail-partner",
-          "label": "Trail Partner",
+          "label": "Trail Sponsor",
           "min": 2.8,
           "max": 3.59,
           "tone": "neutral",
@@ -104,7 +118,7 @@
         },
         {
           "id": "rocky-path",
-          "label": "Rocky Path",
+          "label": "Banner Dropper",
           "min": 2.0,
           "max": 2.79,
           "tone": "caution",
@@ -112,7 +126,7 @@
         },
         {
           "id": "greedy-goblin",
-          "label": "Greedy Goblin",
+          "label": "Spam Goblin",
           "min": 1.0,
           "max": 1.99,
           "tone": "caution",
