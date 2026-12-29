@@ -37,7 +37,7 @@ flowchart LR
 | Distinct Colorado headquarters | 9 |
 | Impact Karma | `collecting` (0 entries, quorum `N >= 5`, `top-public`) |
 | Next verified reveal | Early April verified edition ranking organizations by past-year verified Colorado community sponsorship dollars (`$`). |
-| Upstream engine pin | `Colorado-Startups/leaderbeard@76d0bff` |
+| Upstream engine pin | `Colorado-Startups/leaderbeard@60637bf` |
 
 ## 🗺️ Regions
 
