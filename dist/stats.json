@@ -2,12 +2,12 @@
   "edition": "2026-directory",
   "sponsor_count": 27,
   "regions": {
-    "aero-plateau": 3,
-    "fusion-canyon": 6,
-    "genome-basin": 3,
+    "fluxon-ridge": 2,
+    "graviton-upland": 3,
+    "neuron-basin": 3,
     "photon-mountain": 12,
-    "space-peak": 2,
-    "therma-caldera": 1
+    "plasma-prairie": 6,
+    "therma-mesa": 1
   },
   "sponsor_types": {
     "accounting-firm": 3,

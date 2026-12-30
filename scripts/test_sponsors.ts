@@ -55,12 +55,12 @@ test("sponsor catalog build and schema validation (14+ verified sponsors)", () =
 test("locked region slugs cover all 6 corridors plus elsewhere", () => {
   const expected = new Set([
     "photon-mountain",
-    "space-peak",
-    "fusion-canyon",
-    "genome-basin",
-    "aero-plateau",
-    "therma-caldera",
-    "helios-mesa",
+    "fluxon-ridge",
+    "plasma-prairie",
+    "neuron-basin",
+    "graviton-upland",
+    "therma-mesa",
+    "zeolite-plateau",
     "elsewhere",
   ]);
   assert.deepEqual(REGION_SLUGS, expected);
