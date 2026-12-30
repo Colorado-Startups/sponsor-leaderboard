@@ -28,7 +28,7 @@
       "name": "Anzen Legal Group",
       "website": "https://anzenlegal.com/",
       "hq_city": "Fort Collins",
-      "region": "fusion-canyon",
+      "region": "plasma-prairie",
       "sponsor_type": "legal-firm",
       "support_types": [
         "mentorship",
@@ -45,7 +45,7 @@
       "name": "Arrow Electronics",
       "website": "https://www.arrow.com/",
       "hq_city": "Centennial",
-      "region": "aero-plateau",
+      "region": "graviton-upland",
       "sponsor_type": "corporate-partner",
       "support_types": [
         "event-backing",
@@ -65,7 +65,7 @@
       "name": "Aurora Economic Development Council",
       "website": "https://auroraedc.com/",
       "hq_city": "Aurora",
-      "region": "genome-basin",
+      "region": "neuron-basin",
       "sponsor_type": "economic-development",
       "support_types": [
         "ecosystem-ops",
@@ -85,7 +85,7 @@
       "name": "Bank of Colorado",
       "website": "https://www.bankofcolorado.com/",
       "hq_city": "Fort Collins",
-      "region": "fusion-canyon",
+      "region": "plasma-prairie",
       "sponsor_type": "corporate-partner",
       "support_types": [
         "event-backing",
@@ -137,7 +137,7 @@
       "name": "Catalyst Campus for Technology and Innovation",
       "website": "https://catalystcampus.org/",
       "hq_city": "Colorado Springs",
-      "region": "space-peak",
+      "region": "fluxon-ridge",
       "sponsor_type": "civic-nonprofit",
       "support_types": [
         "venue-hosting",
@@ -158,7 +158,7 @@
       "name": "ClearPivot",
       "website": "https://www.clearpivot.com/",
       "hq_city": "Centennial",
-      "region": "aero-plateau",
+      "region": "graviton-upland",
       "sponsor_type": "service-provider",
       "support_types": [
         "founder-perks",
@@ -178,7 +178,7 @@
       "name": "Cochran Freund & Young",
       "website": "https://patentlegal.com/",
       "hq_city": "Fort Collins",
-      "region": "fusion-canyon",
+      "region": "plasma-prairie",
       "sponsor_type": "legal-firm",
       "support_types": [
         "founder-perks",
@@ -198,7 +198,7 @@
       "name": "Cohere Coworking",
       "website": "https://coherecommunity.com/",
       "hq_city": "Fort Collins",
-      "region": "fusion-canyon",
+      "region": "plasma-prairie",
       "sponsor_type": "service-provider",
       "support_types": [
         "venue-hosting",
@@ -214,7 +214,7 @@
       "name": "Colorado BioScience Association",
       "website": "https://cobioscience.com/",
       "hq_city": "Aurora",
-      "region": "genome-basin",
+      "region": "neuron-basin",
       "sponsor_type": "industry-association",
       "support_types": [
         "event-backing",
@@ -254,7 +254,7 @@
       "name": "Colorado Enterprise Fund",
       "website": "https://coloradoenterprisefund.org/",
       "hq_city": "Statewide",
-      "region": "genome-basin",
+      "region": "neuron-basin",
       "sponsor_type": "civic-nonprofit",
       "support_types": [
         "program-grants",
@@ -314,7 +314,7 @@
       "name": "Durango Chamber of Commerce",
       "website": "https://durangobusiness.org/",
       "hq_city": "Durango",
-      "region": "therma-caldera",
+      "region": "therma-mesa",
       "sponsor_type": "economic-development",
       "support_types": [
         "event-backing",
@@ -352,7 +352,7 @@
       "name": "Epicentral Coworking",
       "website": "https://epicentral.org/",
       "hq_city": "Colorado Springs",
-      "region": "space-peak",
+      "region": "fluxon-ridge",
       "sponsor_type": "service-provider",
       "support_types": [
         "venue-hosting",
@@ -368,7 +368,7 @@
       "name": "Fast Enterprises",
       "website": "https://www.fastenterprises.com/",
       "hq_city": "Centennial",
-      "region": "aero-plateau",
+      "region": "graviton-upland",
       "sponsor_type": "corporate-partner",
       "support_types": [
         "event-backing",
@@ -386,7 +386,7 @@
       "name": "Fort Collins Area Chamber of Commerce",
       "website": "https://fortcollinschamber.com/",
       "hq_city": "Fort Collins",
-      "region": "fusion-canyon",
+      "region": "plasma-prairie",
       "sponsor_type": "economic-development",
       "support_types": [
         "event-backing",
@@ -422,7 +422,7 @@
       "name": "O'Dell & Company",
       "website": "https://odellandco.com/",
       "hq_city": "Fort Collins",
-      "region": "fusion-canyon",
+      "region": "plasma-prairie",
       "sponsor_type": "accounting-firm",
       "support_types": [
         "ecosystem-ops",

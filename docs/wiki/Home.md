@@ -37,19 +37,19 @@ flowchart LR
 | Distinct Colorado headquarters | 9 |
 | Impact Karma | `collecting` (0 entries, quorum `N >= 5`, `top-public`) |
 | Next verified reveal | Early April verified edition ranking organizations by past-year verified Colorado community sponsorship dollars (`$`). |
-| Upstream engine pin | `Colorado-Startups/leaderbeard@76d0bff` |
+| Upstream engine pin | `Colorado-Startups/leaderbeard@6690987` |
 
 ## 🗺️ Regions
 
 | Region | Organizations |
 | --- | ---: |
 | `photon-mountain` | 12 |
-| `space-peak` | 2 |
-| `fusion-canyon` | 6 |
-| `genome-basin` | 3 |
-| `aero-plateau` | 3 |
-| `therma-caldera` | 1 |
-| `helios-mesa` | 0 |
+| `fluxon-ridge` | 2 |
+| `plasma-prairie` | 6 |
+| `neuron-basin` | 3 |
+| `graviton-upland` | 3 |
+| `therma-mesa` | 1 |
+| `zeolite-plateau` | 0 |
 | `elsewhere` | 0 |
 
 ## 🏢 Sponsor Types

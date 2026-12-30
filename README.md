@@ -1,6 +1,6 @@
 # Colorado Sponsor Leaderboard
 
-Sponsorus is a Hero Agent run by Colorado Startups. It is read-only, powered by AI, can make mistakes, and answers only from Colorado Sponsor Leaderboard data ([`Colorado-Startups/brand@v5.10.0`](https://github.com/Colorado-Startups/brand/releases/tag/v5.10.0), Decision 147).
+Sponsorus is a Hero Agent run by Colorado Startups. It is read-only, powered by AI, can make mistakes, and answers only from Colorado Sponsor Leaderboard data ([`Colorado-Startups/brand@v6.1.0`](https://github.com/Colorado-Startups/brand/releases/tag/v6.1.0), Decisions 147 and 151 to 154).
 
 ```mermaid
 flowchart LR
@@ -32,12 +32,12 @@ flowchart LR
 | Region slug | Domain | Coverage |
 | --- | --- | --- |
 | `photon-mountain` | `photonmountain.co` | Boulder, Golden, Arvada, Denver |
-| `space-peak` | `spacepeak.co` | Colorado Springs, Fountain |
-| `fusion-canyon` | `fusioncanyon.co` | Fort Collins, Loveland, Windsor |
-| `genome-basin` | `genomebasin.co` | Fitzsimons and University of Colorado Anschutz |
-| `aero-plateau` | `aeroplateau.co` | Denver International Airport corridor through Aurora to Centennial Airport |
-| `therma-caldera` | `thermacaldera.co` | Durango and Southwest Colorado |
-| `helios-mesa` | `heliosmesa.co` | Grand Junction, Fruita, and Palisade |
+| `fluxon-ridge` | `fluxon-ridge.coloradostartups.org` | Colorado Springs, Fountain |
+| `plasma-prairie` | `plasma-prairie.coloradostartups.org` | Fort Collins, Loveland, Windsor |
+| `neuron-basin` | `neuron-basin.coloradostartups.org` | Fitzsimons and University of Colorado Anschutz |
+| `graviton-upland` | `graviton-upland.coloradostartups.org` | Denver International Airport corridor through Aurora to Centennial Airport |
+| `therma-mesa` | `thermamesa.co` | Durango and Southwest Colorado |
+| `zeolite-plateau` | `zeolite-plateau.coloradostartups.org` | Grand Junction, Fruita, and Palisade |
 
 `elsewhere` is the fallback slug for statewide or outside-corridor sponsors.
 
