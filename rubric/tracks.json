@@ -34,7 +34,7 @@
         "Cloudflare Turnstile"
       ],
       "min_public_ratings": 5,
-      "visibility_mode": "top-public",
+      "visibility_mode": "full-public",
       "recency_decay_half_life_months": 24,
       "bayesian": {
         "m": 10,

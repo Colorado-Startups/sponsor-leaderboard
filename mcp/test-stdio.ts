@@ -181,7 +181,7 @@ test("Sponsorus dual-spec MCP stdio handles 2026-07-28 server/discover, 2025-06-
     };
     assert.equal(karmaPayload.status, "collecting");
     assert.equal(karmaPayload.min_ratings, 5);
-    assert.equal(karmaPayload.visibility_mode, "top-public");
+    assert.equal(karmaPayload.visibility_mode, "full-public");
 
     const profileRes = await srv.request("tools/call", {
       name: "sponsor_profile",

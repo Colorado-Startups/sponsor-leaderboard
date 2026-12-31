@@ -35,7 +35,7 @@ flowchart LR
 | Street-pinned coordinates | 13 / 27 |
 | Sponsor types | 7 |
 | Distinct Colorado headquarters | 9 |
-| Impact Karma | `collecting` (0 entries, quorum `N >= 5`, `top-public`) |
+| Impact Karma | `collecting` (0 entries, quorum `N >= 5`, `full-public`) |
 | Next verified reveal | Early April verified edition ranking organizations by past-year verified Colorado community sponsorship dollars (`$`). |
 | Upstream engine pin | `Colorado-Startups/leaderbeard@6690987` |
 
@@ -85,7 +85,7 @@ Cities with 2 or more listed organizations across 9 distinct headquarters.
 | Single live host | `coloradostartups.org` (`coloradostartups-site` Worker + `coloradostartups` D1) | Canonical feed published from `dist/sponsors.json` and `dist/stats.json` |
 | Core-Register UI | Institutional ledger presentation on `coloradostartups.org/sponsor-leaderboard/` | Zero keeper art beside sponsor logos or brand marks |
 | Reference template (`worker/`) | Reusable Cloudflare Worker + D1 template | `90`-day raw contract purge and zero unverified dollar totals in git |
-| Community config (`leaderboard.config.yaml`) | `sponsors` topic, `Sponsorus` Hero Agent, March intake, April reveal | `90`-day raw purge, `C = 3.0`, `m = 10`, `24`-month decay, `top-public` |
+| Community config (`leaderboard.config.yaml`) | `sponsors` topic, `Sponsorus` Hero Agent, March intake, April reveal | `90`-day raw purge, `C = 3.0`, `m = 10`, `24`-month decay, `full-public` |
 | Dual-spec MCP (`mcp/`) | `https://coloradostartups.org/mcp/sponsorus` (`io.github.Colorado-Startups/sponsorus`) | `2026-07-28` + `2025-06-18`, offline `mcp/stdio-server.ts` |
 | Automated wiki mirror | `.github/workflows/wiki.yml` | Mirrors `docs/wiki/` on every push to `main` touching `docs/wiki/**` |
 | `#rate-karma` quest hook | `karma-sponsors` (`karma_sponsors` in D1) | Verified Colorado Startups account required; one active rating per sponsor per account, updatable anytime, at `https://coloradostartups.org/sponsor-leaderboard/rate/#rate-karma` |

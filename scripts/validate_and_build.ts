@@ -456,7 +456,7 @@ export function validateTracks(tracks: unknown): TracksDoc {
       karma.rating_scale.min === 1 &&
       karma.rating_scale.max === 5 &&
       karma.min_public_ratings === 5 &&
-      karma.visibility_mode === "top-public" &&
+      karma.visibility_mode === "full-public" &&
       karma.recency_decay_half_life_months === 24 &&
       isPlainObject(karma.bayesian) &&
       Object.keys(karma.bayesian).length === 2 &&
@@ -528,7 +528,7 @@ export function eligibleImpactKarma(
   if (decayed === null) return null;
   const smoothed = Math.round(bayesianScore(decayed, submissions.length, karma.bayesian.m, karma.bayesian.prior_mean) * 1000) / 1000;
   const tier = tierForScore(smoothed);
-  if (!isTierPublic(tier, submissions.length, "top-public", karma.min_public_ratings)) {
+  if (!isTierPublic(tier, submissions.length, "full-public", karma.min_public_ratings)) {
     return null;
   }
   return { score: smoothed, tier };
@@ -588,7 +588,7 @@ export function validateImpactKarmaSeed(seed: unknown): void {
       seed.edition === "2026-directory" &&
       seed.status === "collecting" &&
       seed.min_ratings === 5 &&
-      seed.visibility_mode === "top-public" &&
+      seed.visibility_mode === "full-public" &&
       Array.isArray(seed.entries) &&
       seed.entries.length === 0,
     "initial Impact Karma aggregate must contain no inferred scores",

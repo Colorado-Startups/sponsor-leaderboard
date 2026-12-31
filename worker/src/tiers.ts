@@ -4,7 +4,7 @@ export const RATING_MIN_PUBLIC = 5;
 export const BAYESIAN_SHRINKAGE_M = 10;
 export const BAYESIAN_PRIOR_MEAN = 3.0;
 export const DECAY_HALF_LIFE_MONTHS = 24;
-export const DEFAULT_VISIBILITY_MODE = "top-public" as const;
+export const DEFAULT_VISIBILITY_MODE: VisibilityMode = "full-public";
 
 export type VisibilityMode = "top-public" | "full-public";
 

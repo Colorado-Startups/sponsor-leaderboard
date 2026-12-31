@@ -116,13 +116,13 @@ test("dual-pillar rubric: past-year March->April Amount Sponsored + 7-criteria I
   const weightsSum = Object.values(CRITERIA).reduce((acc, bp) => acc + bp, 0);
   assert.equal(weightsSum, 100);
   assert.equal(validated.tracks[1].min_public_ratings, 5);
-  assert.equal(validated.tracks[1].visibility_mode, "top-public");
+  assert.equal(validated.tracks[1].visibility_mode, "full-public");
   assert.equal(validated.tracks[1].recency_decay_half_life_months, 24);
   assert.equal(validated.tracks[1].bayesian.m, 10);
   assert.equal(validated.tracks[1].bayesian.prior_mean, 3);
 });
 
-test("Impact Karma Bayesian shrinkage (C=3.0, m=10), 24m recency decay, and N>=5 top-public gating", () => {
+test("Impact Karma Bayesian shrinkage (C=3.0, m=10), 24m recency decay, and N>=5 full-public gating", () => {
   assert.equal(recencyDecayWeight(0), 1);
   assert.equal(recencyDecayWeight(24), 0.5);
   assert.equal(recencyDecayWeight(48), 0.25);
@@ -179,13 +179,13 @@ test("Impact Karma Bayesian shrinkage (C=3.0, m=10), 24m recency decay, and N>=5
     regional_reach: 1,
     reliability: 1,
   };
-  assert.equal(
-    eligibleImpactKarma(
-      Array.from({ length: 10 }, () => ({ ratings: lowRating, monthsAgo: 0 })),
-      tracksDoc,
-    ),
-    null,
+  const lowEligible = eligibleImpactKarma(
+    Array.from({ length: 10 }, () => ({ ratings: lowRating, monthsAgo: 0 })),
+    tracksDoc,
   );
+  assert.ok(lowEligible !== null);
+  assert.equal(lowEligible.score, 2);
+  assert.equal(lowEligible.tier.id, "rocky-path");
 });
 
 test("directory edition must stay alphabetical and unranked", () => {
