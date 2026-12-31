@@ -9,15 +9,15 @@ flowchart LR
   SP --> UI["Core-Register UI (Zero keeper art beside sponsor logos)"]
   M["March private D1 receipt intake"] --> P["Paul verifies Past-Year Amount Sponsored ($)"]
   P --> A["Early April verified ranking + 90-day purge"]
-  R["Verified founder ratings (N >= 5)"] --> K["Impact Karma (m=10, C=3.0, 24m decay, top-public)"]
+  R["Verified founder ratings (N >= 5)"] --> K["Impact Karma (m=10, C=3.0, 24m decay, full-public)"]
 ```
 
 ## Dual-pillar scoring
 
 | Pillar | Measure | Publication rule |
 | --- | --- | --- |
-| Community Sponsor Dollars (`$`) | Past-year verified USD invested into Colorado startup community programs and events. | March private D1 intake, Paul verifies receipts, early April ranking. Raw contracts and receipts purge ninety days after publication. |
-| Impact Karma | Seven founder and organizer criteria rated from `1` to `5`. | Verified Colorado Startups account required; one active rating per sponsor per account, updatable anytime. Bayesian prior `C = 3.0` with `m = 10`, `24`-month decay half-life, `N >= 5` minimum public quorum, and `top-public` visibility. Anchor: `#rate-karma` (`karma-sponsors` / `karma_sponsors`) at `https://coloradostartups.org/sponsor-leaderboard/rate/#rate-karma`. |
+| Community Sponsor Dollars (`$`) | Past-year verified cash USD invested into Colorado startup community programs and events (`past_year_sponsored_usd` intake on `coloradostartups.org/sponsor-leaderboard/nominate/`). | March private D1 intake, Paul verifies receipts, early April cash-ranked listing. Raw contracts and receipts purge ninety days after publication. Verified founder-redeemed in-kind perks (`in_kind_value_usd`, never unredeemed credit pool caps) display separately as a companion badge. |
+| Impact Karma | Seven founder and organizer criteria rated from `1` to `5`. | Verified Colorado Startups account required; one active rating per sponsor per account, updatable anytime. Bayesian prior `C = 3.0` with `m = 10`, `24`-month decay half-life, `N >= 5` minimum public quorum, and `full-public` visibility across all five tiers. Anchor: `#rate-karma` (`karma-sponsors` / `karma_sponsors`) at `https://coloradostartups.org/sponsor-leaderboard/rate/#rate-karma`. |
 
 ## Core-Register UI standard
 
@@ -46,7 +46,7 @@ flowchart LR
 | Artifact | Entries | Status |
 | --- | ---: | --- |
 | [2026 directory](data/editions/2026-directory.yaml) | 27 | Unranked `honorees`, alphabetical, published `2026-12-11`. |
-| [Impact Karma seed](data/impact-karma/2026-seed.json) | 0 eligible entries | `collecting`, `min_ratings = 5`, `top-public`, no inferred ratings. |
+| [Impact Karma seed](data/impact-karma/2026-seed.json) | 0 eligible entries | `collecting`, `min_ratings = 5`, `full-public`, no inferred ratings. |
 | Verified April dollars edition | Pending March intake | Zero inferred sponsorship dollar totals in git. |
 
 ## Sponsorus MCP (`io.github.Colorado-Startups/sponsorus`)

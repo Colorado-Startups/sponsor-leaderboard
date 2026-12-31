@@ -19,7 +19,7 @@ karma:
   bayesianM: 10
   halfLifeMonths: 24
   minPublicRatings: 5
-  visibilityMode: top-public
+  visibilityMode: full-public
   rateAnchor: "#rate-karma"
   questKey: "karma-sponsors"
   rateUrl: "https://coloradostartups.org/sponsor-leaderboard/rate/#rate-karma"

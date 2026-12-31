@@ -107,7 +107,7 @@ table{width:100%;border-collapse:collapse;background:var(--bg)}td,th{text-align:
 <p>${esc(DISCLOSURE)} Core-Register UI only (zero keeper art beside sponsor logos).</p>
 <div class="kpis">
   <div class="kpi"><strong>${sponsors.length}</strong> verified directory sponsors</div>
-  <div class="kpi"><strong>C = ${BAYESIAN_PRIOR_MEAN.toFixed(1)}, m = ${BAYESIAN_SHRINKAGE_M}</strong> Impact Karma (${DECAY_HALF_LIFE_MONTHS}m decay, N >= ${RATING_MIN_PUBLIC} top-public)</div>
+  <div class="kpi"><strong>C = ${BAYESIAN_PRIOR_MEAN.toFixed(1)}, m = ${BAYESIAN_SHRINKAGE_M}</strong> Impact Karma (${DECAY_HALF_LIFE_MONTHS}m decay, N >= ${RATING_MIN_PUBLIC} full-public)</div>
   <div class="kpi"><strong>${esc(origin)}/mcp/sponsorus</strong> Dual-spec MCP (2026-07-28 + 2025-06-18)</div>
 </div>
 <div class="card">

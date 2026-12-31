@@ -6,7 +6,7 @@ Sponsorus is a Hero Agent run by Colorado Startups. It is read-only, powered by 
 flowchart LR
   L1["Layer 1: Verified Sponsor Directory (A to Z, unranked)"] --> Q["2D Dollars x Impact Karma Standings"]
   L2["Layer 2: Past-Year Verified Amount Sponsored ($) (March -> April, 90d purge)"] --> Q
-  L3["Layer 3: Impact Karma (7 criteria, C=3.0, m=10, 24m decay, N>=5 top-public)"] --> Q
+  L3["Layer 3: Impact Karma (7 criteria, C=3.0, m=10, 24m decay, N>=5 full-public)"] --> Q
   classDef blue fill:#DBEAFE,stroke:#2563EB,color:#1E3A8A
   classDef green fill:#DCFCE7,stroke:#16A34A,color:#14532D
   class L1,L2,L3 blue
@@ -17,8 +17,10 @@ flowchart LR
 
 | Rule | Policy |
 | --- | --- |
-| Window | Past year (rolling twelve months) of verified cash and documented program sponsorship dollars into Colorado startup programs and events |
-| Intake month | March via private Cloudflare D1 intake |
+| Window | Past year (rolling twelve months) of verified cash dollars supporting Colorado startup programs and events (including verified Colorado Startups underwriting via Glider 501(c)(3) or GitHub Sponsors) |
+| Intake fields (`coloradostartups.org`) | `past_year_sponsored_usd` (cash, ranked; enter `0` if 100% in-kind) and optional `in_kind_value_usd` (verified founder-redeemed perk value, never unredeemed pool caps; displayed separately as a companion badge) |
+| Colorado Startups showcase | Top verified Colorado Startups cash underwriters and verified founder-redeemed perk partners are also featured on `coloradostartups.org/sponsors/` linking to their Leaderboard profile; zero Impact Karma override |
+| Intake month | March via private Cloudflare D1 intake (`/sponsor-leaderboard/nominate/`) |
 | Reveal month | Early April after maintainer verifies qualifying sponsorship receipts |
 | Raw retention | All private contracts, invoices, and intake sheets purge `90` days after publication ([`promote-submissions.md`](https://github.com/Colorado-Startups/website/blob/main/ops/runbooks/promote-submissions.md)) |
 | Git boundary | Zero raw contracts, invoices, or unverified sponsorship totals ever enter this repository |
@@ -31,7 +33,7 @@ flowchart LR
 | Shrinkage Weight (`m`) | `10` | Dampens small sample spikes |
 | Recency Half-Life | `24` months | Exponential time decay (`0.5^(months/24)`) keeps scores current |
 | Public Quorum (`N`) | `5` | Minimum verified ratings required before any tier publishes |
-| Visibility Mode | `top-public` | Top `3` positive tiers publish; `< 2.80` tiers stay member-gated on Guildalf |
+| Visibility Mode | `full-public` | All `5` tiers publish openly at `N >= 5` verified ratings with zero sponsor override |
 | Verification | `Account + Turnstile` | Verified Colorado Startups account plus Cloudflare Turnstile |
 | Rate Anchor & Quest Hook | `#rate-karma` | `karma-sponsors` (`karma_sponsors` in D1) at `https://coloradostartups.org/sponsor-leaderboard/rate/#rate-karma`; verified Colorado Startups account required (one active rating per sponsor per account, updatable anytime) |
 
@@ -49,10 +51,10 @@ flowchart LR
 
 ### Five Karma Tiers
 
-| Tier ID | Label | Mascot | Score range | Public in `top-public` |
+| Tier ID | Label | Mascot | Score range | Public in `full-public` |
 | --- | --- | --- | --- | --- |
 | `peak-backer` | Patron Titan | Titan | `4.30` to `5.00` | Yes |
 | `basecamp-ally` | Perks Dwarf | Dwarf | `3.60` to `4.29` | Yes |
 | `trail-partner` | Event Gnome | Gnome | `2.80` to `3.59` | Yes |
-| `rocky-path` | Banner Gremlin | Gremlin | `2.00` to `2.79` | No (member-gated) |
-| `greedy-goblin` | Spam Goblin | Goblin | `1.00` to `1.99` | No (member-gated) |
+| `rocky-path` | Banner Gremlin | Gremlin | `2.00` to `2.79` | Yes |
+| `greedy-goblin` | Spam Goblin | Goblin | `1.00` to `1.99` | Yes |
