@@ -50,6 +50,6 @@ flowchart LR
 | Field | Value |
 | --- | --- |
 | Registry name | `io.github.Colorado-Startups/sponsorus` |
-| Remote Streamable HTTP URL | `https://coloradostartups.org/mcp/sponsorus` |
-| Auth model | Public read-only (`/.well-known/oauth-protected-resource`, `scopes_supported: ["mcp:read"]`) |
+| Remote Streamable HTTP URL | `https://coloradostartups.org/mcp/leaderbeard` |
+| Auth model | OAuth 2.1 read-only, free Colorado Startups account (`/.well-known/oauth-protected-resource`, `scopes_supported: ["mcp:read"]`) |
 | Local test suite | `node --test mcp/test-stdio.ts worker/test/worker.test.ts` |

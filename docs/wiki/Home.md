@@ -86,7 +86,7 @@ Cities with 2 or more listed organizations across 9 distinct headquarters.
 | Core-Register UI | Institutional ledger presentation on `coloradostartups.org/sponsor-leaderboard/` | Zero keeper art beside sponsor logos or brand marks |
 | Reference template (`worker/`) | Reusable Cloudflare Worker + D1 template | `90`-day raw contract purge and zero unverified dollar totals in git |
 | Community config (`leaderboard.config.yaml`) | `sponsors` topic, `Sponsorus` Hero Agent, March intake, April reveal | `90`-day raw purge, `C = 3.0`, `m = 10`, `24`-month decay, `full-public` |
-| Dual-spec MCP (`mcp/`) | `https://coloradostartups.org/mcp/sponsorus` (`io.github.Colorado-Startups/sponsorus`) | `2026-07-28` + `2025-06-18`, offline `mcp/stdio-server.ts` |
+| Dual-spec MCP (`mcp/`) | `https://coloradostartups.org/mcp/leaderbeard` (`io.github.Colorado-Startups/sponsorus`) | Free OAuth 2.1 account, offline `mcp/stdio-server.ts` |
 | Automated wiki mirror | `.github/workflows/wiki.yml` | Mirrors `docs/wiki/` on every push to `main` touching `docs/wiki/**` |
 | `#rate-karma` quest hook | `karma-sponsors` (`karma_sponsors` in D1) | Verified Colorado Startups account required; one active rating per sponsor per account, updatable anytime, at `https://coloradostartups.org/sponsor-leaderboard/rate/#rate-karma` |
 
